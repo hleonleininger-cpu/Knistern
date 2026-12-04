@@ -1,4 +1,5 @@
 import { isAllowed } from './tabu.js'
+import { LEVEL_IDS, isLevelLocked } from './levels.js'
 
 // Alle Kartendateien werden zur Bauzeit gebündelt. Dateiname = "<typ>-<stufe>.json".
 const files = import.meta.glob('../data/cards/*.json', { eager: true, import: 'default' })
@@ -8,6 +9,36 @@ export const CARD_TYPES = {
   pflicht: { label: 'Pflicht' },
   wer: { label: 'Wer würde eher' },
   noch: { label: 'Ich habe noch nie' },
+  dirty: { label: 'Dirty Mind' },
+  chemie: { label: 'Chemistry Test' },
+  poker: { label: 'Poker Face' },
+  mission: { label: 'Secret Mission' },
+  flirt: { label: 'Flirty' },
+  romantic: { label: 'Romantic' },
+  bold: { label: 'Bold' },
+}
+
+/** Eingebaute Kartenarten, die im Mix-Spiel als Quelle wählbar sind (Missionen sind geheim und fehlen hier). */
+export const MIX_TYPES = ['wahrheit', 'pflicht', 'dirty', 'chemie', 'poker', 'flirt', 'romantic', 'bold', 'wer', 'noch']
+
+/** Die drei Nähe-Kategorien: Flirty, Romantic, Bold. */
+export const NEAR_TYPES = ['flirt', 'romantic', 'bold']
+
+/**
+ * Stapel für die Nähe-Kategorien: alle Karten bis einschließlich der gewählten Stufe
+ * (so sind es bei „Flirty“ schon 30 pro Kategorie), gesperrte Stufen bleiben draußen.
+ * Jede Karte behält ihre eigene Stufe.
+ */
+export function buildStackPool(types, maxLevel, { custom = [], tabu = null, age = [true, true] } = {}, builtin = BUILTIN) {
+  const maxIdx = LEVEL_IDS.indexOf(maxLevel)
+  const out = []
+  for (const type of types) {
+    LEVEL_IDS.forEach((lvl, i) => {
+      if (i > maxIdx || isLevelLocked(lvl, age)) return
+      buildPool(type, lvl, custom, tabu, builtin).forEach((c) => out.push({ ...c, type, level: lvl }))
+    })
+  }
+  return out
 }
 
 /** Eingebaute Karten: { 'wahrheit-flirty': ['…'], … } */
@@ -60,4 +91,33 @@ export function drawCard(pool, used = [], rng = Math.random) {
 export function remaining(pool, used = []) {
   const usedSet = new Set(used)
   return pool.filter((c) => !usedSet.has(c.id)).length
+}
+
+/**
+ * Stapel für das Mix-Spiel aus mehreren Quellen:
+ *  - eingebaute Kartenart (z. B. 'dirty'): Karten der aktuellen Stufe
+ *  - 'cat:<id>': eigene Karten dieser Kategorie bis zur aktuellen Stufe
+ *  - 'fav': Favoriten, soweit ihre Stufe nicht gesperrt ist
+ * Doppelte IDs werden einmal geführt, Tabus gelten überall.
+ */
+export function buildMixPool(sources, level, { custom = [], favorites = [], categories = [], tabu = null, age = [true, true] } = {}, builtin = BUILTIN) {
+  const maxIdx = LEVEL_IDS.indexOf(level)
+  const out = new Map()
+  const add = (c, type, lvl, badge) => {
+    if (!out.has(c.id) && isAllowed(c.text, tabu)) out.set(c.id, { id: c.id, text: c.text, type, level: lvl, badge })
+  }
+  for (const src of sources) {
+    if (src === 'fav') {
+      favorites.filter((f) => !isLevelLocked(f.level, age)).forEach((f) => add(f, f.type, f.level, 'Favorit'))
+    } else if (src.startsWith('cat:')) {
+      const id = src.slice(4)
+      const name = categories.find((c) => c.id === id)?.name ?? 'Eigene'
+      custom
+        .filter((c) => c.cat === id && LEVEL_IDS.indexOf(c.level) <= maxIdx && !isLevelLocked(c.level, age))
+        .forEach((c) => add(c, c.type, c.level, name))
+    } else if (CARD_TYPES[src]) {
+      buildPool(src, level, custom, tabu, builtin).forEach((c) => add(c, src, level, CARD_TYPES[src].label))
+    }
+  }
+  return [...out.values()]
 }

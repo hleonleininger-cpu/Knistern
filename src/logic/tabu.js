@@ -14,6 +14,8 @@ export const TABU_THEMES = [
   { id: 'alkohol', label: 'Alkohol', words: ['alkohol', 'bier', 'weinglas', 'rotwein', 'weißwein', 'drink', 'betrunken', 'schluck'] },
   { id: 'fantasie', label: 'Fantasien', words: ['fantasie'] },
   { id: 'schoss', label: 'Auf dem Schoß sitzen', words: ['schoß', 'schoss'] },
+  { id: 'ausziehen', label: 'Ausziehen & Striptease', words: ['strip', 'auszieh', 'ausgezogen', 'kleidungsstück', 'unterwäsche', 'ohne kleidung', 'nackt', 'oberteil', 'knopf', 'reißverschluss', 'wegdarf'] },
+  { id: 'kuscheln', label: 'Umarmen & Kuscheln', words: ['umarm', 'kuschel', 'im arm', 'unter eine decke'] },
   { id: 'augenbinde', label: 'Augenbinde', words: ['augen verbind', 'augen verbunden', 'verbinde', 'verbundenen augen', 'augenbinde'] },
 ]
 

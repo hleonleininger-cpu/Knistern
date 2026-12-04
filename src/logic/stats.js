@@ -1,6 +1,6 @@
 import { LEVEL_IDS } from './levels.js'
 
-export const GAMES = ['karten', 'slots', 'wer', 'noch', 'wuerfel']
+export const GAMES = ['karten', 'slots', 'wer', 'noch', 'wuerfel', 'dirty', 'chemie', 'poker', 'mission', 'mix', 'flirt', 'romantic', 'bold', 'runde']
 export const NEW_EVENING_GAP_MS = 6 * 60 * 60 * 1000
 
 export function emptyStats() {

@@ -31,15 +31,20 @@ export default function App() {
 
   if (!state.setupDone) {
     return (
-      <div className="app">
-        <main className="screen"><Setup /></main>
-      </div>
+      <>
+        <div className="ambient" aria-hidden="true"><i /><i /></div>
+        <div className="app">
+          <main className="screen"><Setup /></main>
+        </div>
+      </>
     )
   }
 
   const current = TABS.find((t) => t.id === tab)
   const View = current.View
   return (
+    <>
+    <div className="ambient" aria-hidden="true"><i /><i /></div>
     <div className="app">
       <main className="screen" id="main" key={tab}>
         <View />
@@ -65,5 +70,6 @@ export default function App() {
         )}
       </nav>
     </div>
+    </>
   )
 }

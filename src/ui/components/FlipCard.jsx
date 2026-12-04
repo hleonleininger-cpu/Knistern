@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { prefersReducedMotion } from '../feedback.js'
 import Flames from './Flames.jsx'
 import { getLevel } from '../../logic/levels.js'
+import FavButton from './FavButton.jsx'
 
 /** Spielkarte, die sich beim Erscheinen umdreht. */
 export default function FlipCard({ card, text, badge, children }) {
@@ -28,7 +29,7 @@ export default function FlipCard({ card, text, badge, children }) {
             <>
               <div className="card-head">
                 <span className="badge">{badge}</span>
-                <Flames level={card.level} size={14} />
+                <span className="card-head-r"><Flames level={card.level} size={14} /><FavButton card={card} /></span>
               </div>
               <p className="card-text">{text}</p>
               {children}

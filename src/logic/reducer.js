@@ -2,6 +2,7 @@ import { defaultState, freshSession } from './state.js'
 import { isLevelLocked, safeLevel } from './levels.js'
 import { nextTurn, cleanName } from './players.js'
 import { recordPlay, recordSip } from './stats.js'
+import { stopCurrent } from './deckgame.js'
 
 /** Reiner Reducer. Zufall passiert vorher (siehe store.jsx), hier nur Zustandsübergänge. */
 export function reducer(state, a) {
@@ -37,11 +38,37 @@ export function reducer(state, a) {
     case 'CUSTOM_ADD':
       return { ...state, custom: [a.card, ...state.custom] }
     case 'CUSTOM_UPDATE':
-      return { ...state, custom: state.custom.map((c) => (c.id === a.card.id ? { ...c, ...a.card } : c)) }
+      return {
+        ...state,
+        custom: state.custom.map((c) => (c.id === a.card.id ? { ...c, ...a.card } : c)),
+        favorites: state.favorites.map((f) => (f.id === a.card.id ? { ...f, type: a.card.type ?? f.type, level: a.card.level ?? f.level, text: a.card.text ?? f.text } : f)),
+      }
     case 'CUSTOM_DELETE':
-      return { ...state, custom: state.custom.filter((c) => c.id !== a.id) }
+      return { ...state, custom: state.custom.filter((c) => c.id !== a.id), favorites: state.favorites.filter((f) => f.id !== a.id) }
     case 'CUSTOM_IMPORT':
-      return { ...state, custom: [...a.cards, ...state.custom] }
+      return { ...state, custom: [...a.cards, ...state.custom], categories: a.categories ? [...state.categories, ...a.categories] : state.categories }
+    case 'FAV_TOGGLE': {
+      const has = state.favorites.some((f) => f.id === a.fav.id)
+      return { ...state, favorites: has ? state.favorites.filter((f) => f.id !== a.fav.id) : [a.fav, ...state.favorites] }
+    }
+    case 'FAV_CLEAR':
+      return { ...state, favorites: [] }
+    case 'CAT_ADD':
+      return { ...state, categories: [...state.categories, a.cat] }
+    case 'CAT_RENAME':
+      return { ...state, categories: state.categories.map((c) => (c.id === a.id ? { ...c, name: a.name } : c)) }
+    case 'CAT_DELETE': // Karten bleiben erhalten, verlieren nur die Kategorie
+      return {
+        ...state,
+        categories: state.categories.filter((c) => c.id !== a.id),
+        custom: state.custom.map((c) => (c.cat === a.id ? { ...c, cat: undefined } : c)),
+      }
+    case 'GAME_SET':
+      return { ...state, session: { ...state.session, games: { ...state.session.games, [a.mode]: a.game } } }
+    case 'GAME_RESET': {
+      const { [a.mode]: _drop, ...rest } = state.session.games
+      return { ...state, session: { ...state.session, games: rest } }
+    }
     case 'SET_CARD': {
       // slot: 'card' | 'wer' | 'noch'
       const used = { ...state.session.used, [a.key]: a.used }
@@ -79,6 +106,7 @@ export function reducer(state, a) {
           noch: { ...s.noch, card: null },
           slots: { ...s.slots, result: null, held: {}, spun: false, secondUsed: false },
           dice: { ...s.dice, result: null },
+          games: Object.fromEntries(Object.entries(s.games || {}).map(([k, g]) => [k, k === 'mission' ? g : stopCurrent(g)])),
         },
       }
     }

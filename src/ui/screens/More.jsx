@@ -155,7 +155,7 @@ function Tabu() {
   )
 }
 
-const GAME_LABELS = { karten: 'Wahrheit oder Pflicht', slots: 'Knister-Slots', wer: 'Wer würde eher', noch: 'Ich habe noch nie', wuerfel: 'Date-Würfel' }
+const GAME_LABELS = { karten: 'Wahrheit oder Pflicht', slots: 'Knister-Slots', dirty: 'Dirty Mind', mission: 'Secret Mission', chemie: 'Chemistry Test', poker: 'Poker Face', mix: 'Mix', flirt: 'Flirty', romantic: 'Romantic', bold: 'Bold', runde: 'Nähe-Runde', wer: 'Wer würde eher', noch: 'Ich habe noch nie', wuerfel: 'Date-Würfel' }
 
 function Stats() {
   const { state, actions } = useStore()
@@ -207,7 +207,7 @@ function Info() {
         <ul className="plain">
           <li><b>Karten:</b> Wahrheit, Pflicht oder Zufall. Jede Karte kommt pro Runde nur einmal.</li>
           <li><b>Slots:</b> Dreht drei Walzen, haltet eine oder zwei und dreht den Rest einmal neu. Ein Joker bedeutet: Ihr bestimmt selbst.</li>
-          <li><b>Spiele:</b> Wer würde eher, Ich habe noch nie und der Date-Würfel.</li>
+          <li><b>Spiele:</b> Dirty Mind, Secret Mission, Chemistry Test, Poker Face, Mix, Wer würde eher, Ich habe noch nie und der Date-Würfel. In allen Kartenspielen gibt es Zurück, Überspringen, Pause und eine Übersicht.</li>
           <li><b>Stopp:</b> Der Knopf in der Mitte unten beendet in jeder Situation sofort die aktuelle Karte.</li>
         </ul>
       </Section>

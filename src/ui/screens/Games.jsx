@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../../store.jsx'
-import { Segmented } from '../components/common.jsx'
+import DeckGame, { BackBar } from './DeckGame.jsx'
+import Mission from './Mission.jsx'
+import { MODES, NEAR_MODES } from '../modes.js'
 import HeatBar from '../components/HeatBar.jsx'
 import TurnBar from '../components/TurnBar.jsx'
 import FlipCard from '../components/FlipCard.jsx'
@@ -9,24 +11,55 @@ import { otherIndex } from '../../logic/players.js'
 import dice from '../../data/dice.json'
 import { sound, buzz, prefersReducedMotion } from '../feedback.js'
 
+const CLASSIC = {
+  wer: { title: 'Wer würde eher', icon: '👉', short: 'Zeigt auf eine Person' },
+  noch: { title: 'Ich habe noch nie', icon: '🙊', short: 'Wer hat es schon getan?' },
+  wuerfel: { title: 'Date-Würfel', icon: '🎲', short: 'Ort, Stimmung, Aufgabe' },
+}
+const HUB = ['flirt', 'romantic', 'bold', 'runde', 'dirty', 'mission', 'chemie', 'poker', 'mix', 'wer', 'noch', 'wuerfel']
+
 export default function Games() {
-  const [game, setGame] = useState('wer')
+  const { state } = useStore()
+  const [game, setGame] = useState(null)
+  const back = () => setGame(null)
+
+  if (game === 'dirty' || game === 'chemie' || game === 'poker' || game === 'mix' || NEAR_MODES.includes(game)) return <DeckGame mode={game} onBack={back} />
+  if (game === 'mission') return <Mission onBack={back} />
+
+  if (game) {
+    const c = CLASSIC[game]
+    return (
+      <div className="screen-body">
+        <BackBar onBack={back} title={c.title} icon={c.icon} />
+        <HeatBar />
+        {game === 'wer' && <Wer />}
+        {game === 'noch' && <Noch />}
+        {game === 'wuerfel' && <Dice />}
+      </div>
+    )
+  }
+
+  const running = (id) => {
+    const g = state.session.games[id]
+    return Boolean(g && g.started && !g.ended)
+  }
   return (
     <div className="screen-body">
-      <HeatBar />
-      <Segmented
-        label="Spiel wählen"
-        value={game}
-        onChange={setGame}
-        options={[
-          { id: 'wer', label: 'Wer würde eher' },
-          { id: 'noch', label: 'Noch nie' },
-          { id: 'wuerfel', label: 'Date-Würfel' },
-        ]}
-      />
-      {game === 'wer' && <Wer />}
-      {game === 'noch' && <Noch />}
-      {game === 'wuerfel' && <Dice />}
+      <h1 className="display h1">Spiele</h1>
+      <p className="muted">Wählt, worauf ihr heute Lust habt. Die Stufe stellt ihr im Spiel ein.</p>
+      <div className="hub">
+        {HUB.map((id) => {
+          const m = MODES[id] ?? CLASSIC[id]
+          return (
+            <button key={id} className={'tile-game' + (NEAR_MODES.includes(id) ? ' tg-near' : '')} onClick={() => setGame(id)}>
+              <span className="tg-icon" aria-hidden="true">{m.icon}</span>
+              <span className="tg-title">{m.title}</span>
+              <span className="tg-short">{m.short}</span>
+              {running(id) && <span className="tg-live">Läuft</span>}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }

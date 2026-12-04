@@ -1,7 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { reducer } from './logic/reducer.js'
 import { loadState, saveState } from './logic/state.js'
-import { buildPool, drawCard, poolKey, remaining } from './logic/deck.js'
+import { buildPool, buildMixPool, buildStackPool, NEAR_TYPES, drawCard, poolKey, remaining } from './logic/deck.js'
+import * as dg from './logic/deckgame.js'
+import * as ms from './logic/missions.js'
+import { getLevel } from './logic/levels.js'
 import { setFeedbackSettings, sound, buzz, buzzStop } from './ui/feedback.js'
 
 const Ctx = createContext(null)
@@ -21,6 +24,10 @@ export function StoreProvider({ children }) {
     setFeedbackSettings(state.settings)
     document.documentElement.style.setProperty('--fs', String(state.settings.fontScale))
   }, [state.settings])
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--glow', getLevel(state.level).color)
+  }, [state.level])
 
   const showToast = useCallback((msg, kind = 'info') => {
     clearTimeout(toastTimer.current)
@@ -77,6 +84,105 @@ export function StoreProvider({ children }) {
       },
       sip(n = 1) {
         dispatch({ type: 'SIP', n })
+      },
+
+      // ---- Karten-Modi (Dirty Mind, Chemistry Test, Poker Face, Mix) ----
+      /** Stapel und Ziehoptionen für einen Modus, passend zur aktuellen Stufe. */
+      gameSetup(mode) {
+        const s = get()
+        const g = s.session.games[mode]
+        const near = mode === 'runde' ? (g?.cats?.length ? g.cats : NEAR_TYPES) : NEAR_TYPES.includes(mode) ? [mode] : null
+        const pool = near
+          ? buildStackPool(near, s.level, { custom: s.custom, tabu: s.tabu, age: s.age })
+          : mode === 'mix'
+            ? buildMixPool(g?.sources ?? ['wahrheit', 'pflicht'], s.level, { custom: s.custom, favorites: s.favorites, categories: s.categories, tabu: s.tabu, age: s.age })
+            : buildPool(mode, s.level, s.custom, s.tabu).map((c) => ({ ...c, type: mode, level: s.level }))
+        return { pool, opts: { firstBy: s.session.turn, level: s.level, type: mode }, game: g }
+      },
+      gameStart(mode, extra = {}) {
+        const { pool, opts } = this.gameSetup(mode)
+        if (pool.length === 0) {
+          showToast('Zu viele Tabus: für diese Auswahl ist keine Karte übrig.', 'warn')
+          return
+        }
+        dispatch({ type: 'GAME_SET', mode, game: dg.drawNew(dg.newGame(extra), pool, opts) })
+        sound.flip()
+        buzz(12)
+      },
+      gameMove(mode, how) {
+        const { pool, opts, game } = this.gameSetup(mode)
+        if (!game) return
+        let g = game
+        if (how === 'back') g = dg.goBack(g)
+        else {
+          const cur = dg.currentEntry(g)
+          if (cur && !cur.counted && !cur.skipped && !g.stopped) {
+            g = dg.patchCurrent(g, { counted: true })
+            dispatch({ type: 'PLAY_COUNT', game: mode, level: cur.level, now: Date.now() })
+          }
+          g = how === 'skip' ? dg.skip(g, pool, opts) : dg.goNext(g, pool, opts)
+          if (g.exhausted && !game.exhausted) showToast('Alle Karten gespielt. Mehr gibt es in dieser Auswahl nicht.')
+        }
+        dispatch({ type: 'GAME_SET', mode, game: g })
+        sound.flip()
+        buzz(10)
+      },
+      gamePatch(mode, patch) {
+        const game = get().session.games[mode]
+        dispatch({ type: 'GAME_SET', mode, game: { ...(game || {}), ...patch } })
+      },
+      gameRate(mode, patch) {
+        const game = get().session.games[mode]
+        if (!game) return
+        dispatch({ type: 'GAME_SET', mode, game: dg.patchCurrent(game, patch) })
+        sound.pop()
+        buzz(8)
+      },
+      gameJump(mode, i) {
+        const game = get().session.games[mode]
+        if (game) dispatch({ type: 'GAME_SET', mode, game: dg.jumpTo(game, i) })
+      },
+
+      // ---- Secret Mission ----
+      missionPool() {
+        const s = get()
+        return buildPool('mission', s.level, s.custom, s.tabu)
+      },
+      missionStart(perPlayer) {
+        const s = get()
+        const pool = this.missionPool()
+        if (pool.length < 2) {
+          showToast('Zu viele Tabus: es gibt nicht genug Missionen.', 'warn')
+          return
+        }
+        dispatch({ type: 'GAME_SET', mode: 'mission', game: ms.deal({ ...ms.newMissionGame(perPlayer) }, pool, s.level) })
+        sound.win()
+        buzz([20, 40, 60])
+      },
+      missionDo(fn) {
+        const s = get()
+        const g = s.session.games.mission
+        if (!g) return
+        const next = fn(g, this.missionPool(), s.level)
+        dispatch({ type: 'GAME_SET', mode: 'mission', game: next })
+        if (next.exhausted && !g.exhausted) showToast('Keine weiteren Missionen in dieser Stufe.')
+      },
+      missionStatus(who, idx, status) {
+        const s = get()
+        const g = s.session.games.mission
+        const before = g.players[who][idx]
+        const next = ms.setStatus(g, who, idx, status)
+        dispatch({ type: 'GAME_SET', mode: 'mission', game: next })
+        if (!before.counted && next.players[who][idx].counted) {
+          dispatch({ type: 'PLAY_COUNT', game: 'mission', level: before.level, now: Date.now() })
+          sound.win()
+          buzz([20, 40, 60])
+        }
+      },
+      favToggle(card) {
+        dispatch({ type: 'FAV_TOGGLE', fav: { id: card.id, type: card.type, level: card.level, text: card.text } })
+        sound.pop()
+        buzz(8)
       },
     }
   }, [showToast])

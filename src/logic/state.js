@@ -14,6 +14,7 @@ export function freshSession() {
     noch: { card: null, score: [0, 0] },
     slots: { result: null, held: {}, spun: false, secondUsed: false, level: null },
     dice: { result: null, level: null },
+    games: {}, // Spielstände der Karten-Modi: dirty, chemie, poker, mix, mission
   }
 }
 
@@ -28,6 +29,8 @@ export function defaultState() {
     settings: { sound: true, vibrate: true, fontScale: 1 },
     tabu: { themes: [], words: [] },
     custom: [],
+    categories: [], // { id, name }
+    favorites: [], // { id, type, level, text }
     stats: emptyStats(),
     session: freshSession(),
     stopTick: 0,
@@ -45,12 +48,15 @@ export function hydrate(raw) {
     words: Array.isArray(raw.tabu?.words) ? raw.tabu.words : [],
   }
   s.custom = Array.isArray(raw.custom) ? raw.custom.filter((c) => c && c.id && c.text && c.type && c.level) : []
+  s.categories = Array.isArray(raw.categories) ? raw.categories.filter((c) => c && c.id && c.name) : []
+  s.favorites = Array.isArray(raw.favorites) ? raw.favorites.filter((f) => f && f.id && f.text && f.level) : []
   s.stats = { ...emptyStats(), ...(raw.stats || {}) }
   s.session = { ...freshSession(), ...(raw.session || {}) }
   s.session.wer = { ...freshSession().wer, ...(raw.session?.wer || {}) }
   s.session.noch = { ...freshSession().noch, ...(raw.session?.noch || {}) }
   s.session.slots = { ...freshSession().slots, ...(raw.session?.slots || {}) }
   s.session.dice = { ...freshSession().dice, ...(raw.session?.dice || {}) }
+  s.session.games = raw.session?.games && typeof raw.session.games === 'object' ? raw.session.games : {}
   s.players = [0, 1].map((i) => cleanName(raw.players?.[i], ''))
   s.age = [Boolean(raw.age?.[0]), Boolean(raw.age?.[1])]
   s.level = safeLevel(s.level, s.age)
