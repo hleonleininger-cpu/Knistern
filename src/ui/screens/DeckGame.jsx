@@ -13,6 +13,7 @@ import FavButton from '../components/FavButton.jsx'
 import { Chip, Segmented } from '../components/common.jsx'
 
 export function BackBar({ onBack, title, icon }) {
+  const { actions } = useStore()
   return (
     <div className="backbar">
       <button className="back-btn" onClick={onBack} aria-label="Zurück zur Startseite">
@@ -20,6 +21,10 @@ export function BackBar({ onBack, title, icon }) {
         <span>Start</span>
       </button>
       <h1 className="display bar-title">{icon} {title}</h1>
+      <button className="stop-pill" onClick={actions.stop} aria-label="Stopp. Beendet sofort die aktuelle Karte">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" /></svg>
+        <span>Stopp</span>
+      </button>
     </div>
   )
 }

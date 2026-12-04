@@ -2,6 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../../store.jsx'
 import DeckGame, { BackBar } from './DeckGame.jsx'
 import Mission from './Mission.jsx'
+import Cards from './Cards.jsx'
+import Slots from './Slots.jsx'
+import Custom from './Custom.jsx'
+import More from './More.jsx'
+import GuideFlow from '../components/GuideFlow.jsx'
+import { GUIDES } from '../guides.js'
+import { TILES } from '../tiles.js'
 import { NEAR_MODES } from '../modes.js'
 import HeatBar from '../components/HeatBar.jsx'
 import Flames from '../components/Flames.jsx'
@@ -22,33 +29,39 @@ const CLASSIC = {
   wuerfel: { title: 'Date-Würfel', icon: '🎲', short: 'Ort, Stimmung, Aufgabe' },
 }
 
-// Kacheln der Startseite. `tab` öffnet einen Bereich der Tab-Leiste, `game` ein Spiel.
-const TILES = [
-  { id: 'karten', title: 'Wahrheit oder Pflicht', tab: 'karten', a: '#5b8cff', b: '#ff3d9a' },
-  { id: 'slots', title: 'Knister-Slots', tab: 'slots', a: '#f0c26a', b: '#e0457b' },
-  { id: 'flirt', title: 'Flirty', game: 'flirt', a: '#ff9a76', b: '#ff3d7f' },
-  { id: 'romantic', title: 'Romantic', game: 'romantic', a: '#f0c26a', b: '#b8446a' },
-  { id: 'bold', title: 'Bold', game: 'bold', a: '#a58cf0', b: '#4b2a99' },
-  { id: 'runde', title: 'Nähe-Runde', game: 'runde', a: '#ff4d6d', b: '#8e1c40' },
-  { id: 'dirty', title: 'Dirty Mind', game: 'dirty', a: '#ff5c8a', b: '#8a2fb5' },
-  { id: 'mission', title: 'Secret Mission', game: 'mission', a: '#5ec8c0', b: '#2a5ea8' },
-  { id: 'chemie', title: 'Chemistry Test', game: 'chemie', a: '#5b8cff', b: '#a14bff' },
-  { id: 'poker', title: 'Poker Face', game: 'poker', a: '#3ecf9a', b: '#1d6b66' },
-  { id: 'mix', title: 'Mix', game: 'mix', a: '#ffb347', b: '#ff4d6d' },
-  { id: 'wer', title: 'Wer würde eher', game: 'wer', a: '#ff8fb3', b: '#a15bff' },
-  { id: 'noch', title: 'Ich habe noch nie', game: 'noch', a: '#ffd166', b: '#ff6b6b' },
-  { id: 'wuerfel', title: 'Date-Würfel', game: 'wuerfel', a: '#a56bff', b: '#ff4d6d' },
-  { id: 'eigene', title: 'Eigene Karten', tab: 'eigene', a: '#b8e08a', b: '#3fa59a', wide: true },
-]
+const SUB = { eigene: { title: 'Eigene Karten', View: Custom }, mehr: { title: 'Menü', View: More }, karten: { title: 'Wahrheit & Pflicht', View: Cards }, slots: { title: 'Knister-Slots', View: Slots } }
 
-export default function Games({ go }) {
+export default function Games() {
   const { state } = useStore()
   const [game, setGame] = useState(null)
+  const [step, setStep] = useState('explain') // explain, howto, play
   const [heat, setHeat] = useState(false)
   const back = () => setGame(null)
 
+  const running = (id) => {
+    const g = state.session.games[id]
+    return Boolean(g && g.started && !g.ended)
+  }
+  // Erst Erklärung, dann Anleitung, dann das Spiel. Läuft ein Spiel schon, geht es direkt dorthin zurück.
+  const open = (id) => {
+    setGame(id)
+    setStep(GUIDES[id] && !running(id) ? 'explain' : 'play')
+  }
+
+  if (game && step !== 'play' && GUIDES[game]) {
+    return <GuideFlow tile={TILES.find((t) => t.id === game)} step={step} onStep={setStep} onBack={back} onPlay={() => setStep('play')} />
+  }
   if (game === 'dirty' || game === 'chemie' || game === 'poker' || game === 'mix' || NEAR_MODES.includes(game)) return <DeckGame mode={game} onBack={back} />
   if (game === 'mission') return <Mission onBack={back} />
+  if (SUB[game]) {
+    const { title, View } = SUB[game]
+    return (
+      <div className="subscreen">
+        <BackBar onBack={back} title={title} />
+        <View />
+      </div>
+    )
+  }
 
   if (game) {
     const c = CLASSIC[game]
@@ -63,15 +76,11 @@ export default function Games({ go }) {
     )
   }
 
-  const running = (id) => {
-    const g = state.session.games[id]
-    return Boolean(g && g.started && !g.ended)
-  }
   const lv = getLevel(state.level)
   return (
     <div className="screen-body home">
       <header className="home-bar">
-        <button className="round-btn" onClick={() => go('mehr')} aria-label="Menü: Einstellungen, Tabus, Statistik">
+        <button className="round-btn" onClick={() => open('mehr')} aria-label="Menü: Einstellungen, Tabus, Statistik">
           <IconMenu />
         </button>
         <button className="heat-pill" style={{ '--heat': lv.color }} onClick={() => setHeat(true)} aria-label={`Stufe ${lv.name}. Tippen zum Ändern`}>
@@ -79,6 +88,7 @@ export default function Games({ go }) {
           <span>{lv.name}</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </button>
+        <span className="round-spacer" aria-hidden="true" />
       </header>
       <h1 className="sr-only">Knisterabend: Spiele</h1>
       <div className="home-grid">
@@ -87,11 +97,11 @@ export default function Games({ go }) {
             key={t.id}
             className={'home-tile' + (t.wide ? ' wide' : '')}
             style={{ '--a': t.a, '--b': t.b }}
-            onClick={() => (t.tab ? go(t.tab) : setGame(t.game))}
+            onClick={() => open(t.id)}
           >
             <span className="ht-title">{t.title}</span>
             <TileArt name={t.id} />
-            {t.game && running(t.game) && <span className="tg-live">Läuft</span>}
+            {running(t.id) && <span className="tg-live">Läuft</span>}
           </button>
         ))}
       </div>
