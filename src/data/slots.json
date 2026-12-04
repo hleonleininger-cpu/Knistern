@@ -1,0 +1,135 @@
+{
+  "joker": { "icon": "🃏", "label": "Joker", "text": "…" },
+  "levels": {
+    "normal": {
+      "aktion": [
+        ["💆", "Massieren", "Massiere {x}"],
+        ["🤚", "Streicheln", "Streichle {x}"],
+        ["✋", "Kraulen", "Kraule {x}"],
+        ["🫶", "Halten", "Halte {x}"],
+        ["🖍️", "Malen", "Male {x} mit dem Finger kleine Herzen auf"],
+        ["👏", "Klopfen", "Klopfe {x} im Takt eines Lieds sanft auf"]
+      ],
+      "stelle": [
+        ["🤝", "Hand", "die Hand"],
+        ["🦒", "Nacken", "den Nacken"],
+        ["🧥", "Schulter", "die Schulter"],
+        ["💪", "Arm", "den Arm"],
+        ["🔙", "Rücken", "den Rücken"],
+        ["🦶", "Füße", "die Füße"]
+      ],
+      "dauer": [
+        ["⏱️", "20 Sek.", "20 Sekunden lang"],
+        ["⏱️", "30 Sek.", "30 Sekunden lang"],
+        ["🫁", "3 Atemzüge", "drei tiefe Atemzüge lang"],
+        ["🎵", "Refrain", "einen Liedrefrain lang"],
+        ["⏳", "1 Minute", "eine Minute lang"],
+        ["😊", "Bis zum Lächeln", "bis ihr beide lächeln müsst"]
+      ]
+    },
+    "fun": {
+      "aktion": [
+        ["🪶", "Kitzeln", "Kitzle {x}"],
+        ["💨", "Pusten", "Puste {x} sanft auf"],
+        ["😘", "Schmatzer", "Gib {x} einen lauten Schmatzer auf"],
+        ["🥁", "Trommeln", "Trommle {x} mit den Fingern einen Rhythmus auf"],
+        ["✍️", "Namen malen", "Schreib {x} mit dem Finger deinen Namen auf"],
+        ["🌊", "Wellen", "Zeichne {x} mit dem Finger sanfte Wellen auf"]
+      ],
+      "stelle": [
+        ["🤝", "Hand", "die Hand"],
+        ["👂", "Ohr", "das Ohr"],
+        ["🙃", "Nase", "die Nase"],
+        ["🧥", "Schulter", "die Schulter"],
+        ["🌿", "Stirn", "die Stirn"],
+        ["🔙", "Rücken", "den Rücken"]
+      ],
+      "dauer": [
+        ["⏱️", "10 Sek.", "zehn Sekunden lang"],
+        ["⏱️", "20 Sek.", "zwanzig Sekunden lang"],
+        ["🎵", "Refrain", "einen Liedrefrain lang"],
+        ["🤣", "Bis zum Lachen", "bis jemand lachen muss"],
+        ["🫁", "5 Atemzüge", "fünf Atemzüge lang"],
+        ["⏳", "1 Minute", "eine Minute lang"]
+      ]
+    },
+    "flirty": {
+      "aktion": [
+        ["😘", "Küsschen", "Hauche {x} einen Kuss auf"],
+        ["☁️", "Streichen", "Streiche {x} langsam über"],
+        ["💨", "Pusten", "Puste {x} ganz sanft auf"],
+        ["🫶", "Küssen", "Küsse {x} sanft auf"],
+        ["🌸", "Fingerspitzen", "Fahre {x} mit den Fingerspitzen über"],
+        ["🗣️", "Kompliment", "Flüstere {x} ein Kompliment zu und lege dabei die Hand auf"]
+      ],
+      "stelle": [
+        ["🤝", "Handrücken", "den Handrücken"],
+        ["🦒", "Nacken", "den Nacken"],
+        ["😊", "Wange", "die Wange"],
+        ["🌿", "Stirn", "die Stirn"],
+        ["👂", "Ohr", "das Ohr"],
+        ["💪", "Arm", "den Arm"]
+      ],
+      "dauer": [
+        ["⏱️", "10 Sek.", "zehn Sekunden lang"],
+        ["⏱️", "20 Sek.", "zwanzig Sekunden lang"],
+        ["🫁", "3 Atemzüge", "drei tiefe Atemzüge lang"],
+        ["🎵", "Refrain", "einen Liedrefrain lang"],
+        ["⏳", "1 Minute", "eine Minute lang"],
+        ["👀", "Mit Blick", "und halte dabei den Blickkontakt"]
+      ]
+    },
+    "knistern": {
+      "aktion": [
+        ["😘", "Küssen", "Küsse {x} langsam auf"],
+        ["🌬️", "Hauchen", "Hauche {x} warmen Atem auf"],
+        ["🪽", "Fingerspitzen", "Fahre {x} mit den Fingerspitzen über"],
+        ["☁️", "Streichen", "Streiche {x} ganz langsam über"],
+        ["👄", "Lippen", "Streife {x} mit den Lippen über"],
+        ["🫦", "Flüstern", "Flüstere {x} etwas Schönes zu und küsse dabei"]
+      ],
+      "stelle": [
+        ["🦢", "Hals", "den Hals"],
+        ["🦒", "Nacken", "den Nacken"],
+        ["🤝", "Handgelenk", "das Handgelenk"],
+        ["👂", "Ohr", "das Ohr"],
+        ["🔙", "Rücken", "den Rücken"],
+        ["🕊️", "Schlüsselbein", "das Schlüsselbein"]
+      ],
+      "dauer": [
+        ["⏱️", "10 Sek.", "zehn Sekunden lang"],
+        ["⏱️", "20 Sek.", "zwanzig Sekunden lang"],
+        ["🫁", "3 Atemzüge", "drei tiefe Atemzüge lang"],
+        ["⏳", "1 Minute", "eine Minute lang"],
+        ["🙂", "Bis es reicht", "bis {x} „reicht“ sagt"],
+        ["🎵", "Refrain", "einen Liedrefrain lang"]
+      ]
+    },
+    "extrem": {
+      "aktion": [
+        ["😘", "Küssen", "Küsse {x} ganz langsam auf"],
+        ["🔥", "Hauchen", "Hauche {x} warmen Atem auf"],
+        ["🪽", "Fingerspitzen", "Fahre {x} mit den Fingerspitzen federleicht über"],
+        ["👄", "Lippen", "Fahre {x} mit den Lippen sanft über"],
+        ["🕯️", "Flüstern", "Flüstere {x} leise etwas Gewagtes zu und küsse dabei"],
+        ["🫶", "Verwöhnen", "Verwöhne {x} mit langen, ruhigen Berührungen über"]
+      ],
+      "stelle": [
+        ["🦢", "Hals", "den Hals"],
+        ["🕊️", "Schlüsselbein", "das Schlüsselbein"],
+        ["💫", "Taille", "die Taille"],
+        ["🔙", "Unterer Rücken", "den unteren Rücken"],
+        ["👄", "Lippen", "die Lippen"],
+        ["🌙", "Kniekehle", "die Kniekehle"]
+      ],
+      "dauer": [
+        ["⏱️", "20 Sek.", "zwanzig Sekunden lang"],
+        ["⏱️", "30 Sek.", "dreißig Sekunden lang"],
+        ["⏳", "1 Minute", "eine Minute lang"],
+        ["⏳", "2 Minuten", "zwei Minuten lang"],
+        ["🙂", "Bis es reicht", "bis {x} „reicht“ sagt"],
+        ["🎵", "Ganzer Song", "einen ganzen Song lang"]
+      ]
+    }
+  }
+}

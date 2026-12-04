@@ -1,0 +1,64 @@
+{
+  "ort": [
+    ["🛋️", "Sofa", "auf dem Sofa"],
+    ["🍳", "Küche", "in der Küche"],
+    ["🪟", "Fenster", "am Fenster"],
+    ["🌆", "Balkon", "auf dem Balkon oder vor der Tür"],
+    ["🛏️", "Bett", "im Bett, nur zum Kuscheln"],
+    ["🚪", "Flur", "im Flur"],
+    ["🕯️", "Kerzenlicht", "bei Kerzenlicht, alle anderen Lichter aus"],
+    ["🧣", "Unter der Decke", "unter einer gemeinsamen Decke"]
+  ],
+  "stimmung": [
+    ["🎈", "Verspielt", "verspielt"],
+    ["🧸", "Zärtlich", "zärtlich"],
+    ["🕵️", "Geheimnisvoll", "geheimnisvoll"],
+    ["😏", "Frech", "frech"],
+    ["🌹", "Romantisch", "romantisch"],
+    ["🤫", "Ganz leise", "ganz leise"],
+    ["🤪", "Albern", "albern"],
+    ["🐌", "Langsam", "ganz langsam"]
+  ],
+  "aufgabe": {
+    "normal": [
+      ["🧒", "Kindheit", "Erzählt euch je eine Kindheitserinnerung."],
+      ["📸", "Foto", "Macht ein gemeinsames Foto."],
+      ["💪", "Stärken", "Nennt euch gegenseitig drei Stärken."],
+      ["🗓️", "Wochenende", "Plant zusammen euer nächstes Wochenende."],
+      ["✊", "Schnick Schnack", "Schere, Stein, Papier: Wer verliert, macht den Tee."],
+      ["🌟", "Highlight", "Erzählt euch den besten Moment der Woche."]
+    ],
+    "fun": [
+      ["🎭", "Pantomime", "Spielt abwechselnd Pantomime, die andere Person rät."],
+      ["🧥", "Rollentausch", "Tauscht Jacken und lauft wie die andere Person."],
+      ["🎤", "Lied", "Erfindet ein Lied über euren Abend."],
+      ["🤪", "Grimasse", "Wer schneidet die beste Grimasse? Die Jury seid ihr."],
+      ["🏰", "Kissenburg", "Baut eine Kissenburg und zieht gemeinsam ein."],
+      ["🎩", "Fantasienamen", "Gebt euch Fantasienamen und bleibt eine Runde dabei."]
+    ],
+    "flirty": [
+      ["💬", "Komplimente", "Macht euch abwechselnd Komplimente, bis einer lacht."],
+      ["💃", "Tanz", "Tanzt ein Lied lang eng."],
+      ["💌", "Zettel", "Schreibt euch kleine Liebesbotschaften auf Zettel."],
+      ["📖", "Erstes Date", "Erzählt euer erstes Date aus der Sicht der anderen Person."],
+      ["😘", "Wangenkuss", "Gebt euch einen Kuss auf die Wange, so lang wie ein Atemzug."],
+      ["🤝", "Handstreicheln", "Streichelt euch gegenseitig die Hand."]
+    ],
+    "knistern": [
+      ["💆", "Schultern", "Massiert euch abwechselnd die Schultern."],
+      ["🤫", "Geheimnis", "Flüstert euch ein Geheimnis ins Ohr."],
+      ["😘", "Langer Kuss", "Küsst euch langsam, zehn Sekunden lang."],
+      ["🙈", "Augenbinde", "Verbindet euch abwechselnd die Augen und ratet die Berührung."],
+      ["🧣", "Kuscheln", "Kuschelt eine Minute lang ohne Worte."],
+      ["🌊", "Rückenstreicheln", "Streichelt euch abwechselnd über den Rücken."]
+    ],
+    "extrem": [
+      ["🔥", "Küsse", "Küsst euch, bis jemand „Stopp“ sagt."],
+      ["💆", "Massage", "Massiert euch gegenseitig, drei Minuten pro Person."],
+      ["🌙", "Tanz", "Tanzt eng, mit geschlossenen Augen, ein ganzes Lied lang."],
+      ["🗝️", "Fantasie", "Teilt euch eine Fantasie, nur Andeutungen."],
+      ["🕯️", "Verwöhnen", "Verwöhnt euch gegenseitig mit Nacken-, Hand- und Fußberührungen."],
+      ["👀", "Blickduell", "Schaut euch zwei Minuten an, ohne zu reden. Danach gibt es einen Kuss."]
+    ]
+  }
+}
