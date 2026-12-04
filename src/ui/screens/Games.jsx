@@ -234,7 +234,7 @@ function Dice() {
       {result && !rolling && (
         <div className="result" aria-live="polite">
           <p className="result-text">
-            {players[session.turn]}, plant für {other} etwas {faces.stimmung[result.stimmung].text}, {faces.ort[result.ort].text}.
+            {players[session.turn]}, plant für {other} einen Moment: {faces.stimmung[result.stimmung].text}, {faces.ort[result.ort].text}.
           </p>
           <p className="result-text task">{faces.aufgabe[result.aufgabe].text}</p>
           <p className="muted small">Freiwillig. Neu würfeln oder Stopp ist immer okay.</p>

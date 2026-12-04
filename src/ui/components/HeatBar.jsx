@@ -40,7 +40,7 @@ export default function HeatBar() {
               style={{ '--c': l.color }}
               onClick={() => pick(l.id)}
             >
-              <span className="heat-flames"><Flames level={l.id} size={9} /></span>
+              <span className="heat-flames"><Flames level={l.id} size={11} /></span>
               <span className="heat-name">{l.name}{locked && <IconLock width={12} height={12} />}</span>
             </button>
           )

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { IconClose } from '../icons.jsx'
 
 export default function Modal({ title, onClose, children, labelledBy = 'modal-title' }) {
@@ -23,7 +24,7 @@ export default function Modal({ title, onClose, children, labelledBy = 'modal-ti
       prev?.focus?.()
     }
   }, [onClose])
-  return (
+  return createPortal(
     <div className="scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} ref={ref}>
         <div className="sheet-head">
@@ -32,6 +33,7 @@ export default function Modal({ title, onClose, children, labelledBy = 'modal-ti
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
