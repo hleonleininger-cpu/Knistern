@@ -6,20 +6,21 @@ import Slots from './screens/Slots.jsx'
 import Games from './screens/Games.jsx'
 import Custom from './screens/Custom.jsx'
 import More from './screens/More.jsx'
-import { IconCards, IconSlots, IconGames, IconPen, IconMore, IconStop } from './icons.jsx'
+import { IconCards, IconSlots, IconHome, IconPen, IconMore, IconStop } from './icons.jsx'
 
 const TABS = [
+  { id: 'start', label: 'Start', Icon: IconHome, View: Games },
   { id: 'karten', label: 'Karten', Icon: IconCards, View: Cards },
-  { id: 'slots', label: 'Slots', Icon: IconSlots, View: Slots },
   { id: 'stop' },
-  { id: 'spiele', label: 'Spiele', Icon: IconGames, View: Games },
+  { id: 'slots', label: 'Slots', Icon: IconSlots, View: Slots },
   { id: 'eigene', label: 'Eigene', Icon: IconPen, View: Custom },
   { id: 'mehr', label: 'Mehr', Icon: IconMore, View: More },
 ]
 
 export default function App() {
   const { state, actions, toast } = useStore()
-  const [tab, setTab] = useState('karten')
+  const [tab, setTab] = useState('start')
+  useEffect(() => { window.scrollTo(0, 0) }, [tab, state.setupDone])
 
   // Der Stopp-Knopf soll auch per Tastatur (Esc) greifen.
   useEffect(() => {
@@ -47,7 +48,7 @@ export default function App() {
     <div className="ambient" aria-hidden="true"><i /><i /></div>
     <div className="app">
       <main className="screen" id="main" key={tab}>
-        <View />
+        <View go={setTab} />
       </main>
 
       {toast && (

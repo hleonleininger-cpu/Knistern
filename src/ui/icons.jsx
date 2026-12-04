@@ -1,5 +1,11 @@
 const base = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
 
+export const IconHome = (p) => (
+  <svg {...base} {...p}><path d="M4 11.5L12 4l8 7.5V19a1.5 1.5 0 0 1-1.5 1.5h-3.5V15h-6v5.5H5.5A1.5 1.5 0 0 1 4 19z" /></svg>
+)
+export const IconMenu = (p) => (
+  <svg {...base} {...p} strokeWidth="2.2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+)
 export const IconCards = (p) => (
   <svg {...base} {...p}><rect x="4" y="5" width="12" height="15" rx="2.5" /><path d="M8 3.5h9a2.5 2.5 0 0 1 2.5 2.5v11" /><path d="M10 12.5c1.2-1 2-1.9 2-3a1.4 1.4 0 0 0-2.6-.7 1.4 1.4 0 0 0-2.6.7c0 1.1.8 2 2 3z" /></svg>
 )

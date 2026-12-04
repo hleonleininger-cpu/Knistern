@@ -424,3 +424,102 @@ html[data-mode='bold'] .ambient i { background: #7a54d6; opacity: .26; }
   .dcard.t-flirt.enter-next, .dcard.t-romantic.enter-next, .dcard.t-bold.enter-next { animation: cardNext .01s both; }
   .dcard.t-bold::before { animation: none; }
 }
+
+/* ---- Startseite im App-Look ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.home { gap: 16px; }
+.home-bar { display: flex; align-items: center; gap: 12px; }
+.round-btn { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 2px solid var(--danger); color: var(--text); }
+.round-btn svg { width: 26px; height: 26px; }
+.heat-pill { flex: 1; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 99px; background: linear-gradient(180deg, #2c1a2a, #1a0f1c); border: 2px solid var(--heat, var(--gold)); color: var(--text); font-family: 'Bebas Neue', var(--display); font-size: 1.5rem; letter-spacing: .04em; box-shadow: 0 0 22px color-mix(in srgb, var(--heat, var(--gold)) 30%, transparent); }
+.heat-pill svg { opacity: .7; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.home-tile {
+  position: relative; overflow: hidden; aspect-ratio: 0.82; padding: 16px 10px 0; display: flex; flex-direction: column; align-items: center;
+  border-radius: 22px; color: #fff; text-align: center;
+  background: radial-gradient(120% 70% at 50% 100%, color-mix(in srgb, var(--a) 22%, transparent), transparent 70%), linear-gradient(180deg, #17101f, #0f0914);
+  border: 2px solid color-mix(in srgb, var(--a) 55%, #3a1428);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+  transition: transform .15s ease, box-shadow .2s, border-color .2s;
+}
+.home-tile:hover { border-color: var(--a); box-shadow: 0 12px 30px rgba(0, 0, 0, .45), 0 0 28px color-mix(in srgb, var(--a) 30%, transparent); }
+.home-tile:active { transform: scale(.96); }
+.home-tile.wide { grid-column: 1 / -1; aspect-ratio: 2.4; flex-direction: row; justify-content: space-between; padding: 12px 18px 0 22px; }
+.home-tile.wide .ht-title { text-align: left; }
+.home-tile.wide .tile-art { width: 46%; align-self: flex-end; }
+.ht-title { font-family: 'Bebas Neue', var(--display); font-size: clamp(1.7rem, 7.4vw, 2.2rem); line-height: .98; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
+.tile-art { width: 100%; flex: 1; min-height: 0; margin-top: 6px; margin-bottom: -10px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); transition: transform .35s cubic-bezier(.2, .9, .3, 1); }
+.home-tile:hover .tile-art { transform: translateY(-4px) scale(1.04); }
+.home-tile .tg-live { top: 10px; right: 10px; }
+@media (min-width: 700px) { .home-tile:not(.wide) { aspect-ratio: .95; } }
+@media (prefers-reduced-motion: reduce) { .tile-art, .home-tile { transition: none; } }
+
+/* ===== App-Look für alle Bereiche: kondensierte Überschriften, dunkle Kacheln, runde Pillen ===== */
+:root { --cond: 'Bebas Neue', 'Fraunces Variable', Impact, sans-serif; --tile-bg: linear-gradient(180deg, #1c1224, #120a18); --tile-line: #5a2a45; }
+
+/* Überschriften */
+.h1, .screen h1.display, .hero h1 { font-family: var(--cond); font-style: normal; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; font-size: 2.5rem; line-height: 1; color: var(--text); }
+.hero h1 { font-size: 3.4rem; background: linear-gradient(180deg, #ffe9b5, var(--gold-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.section-title, .panel h2, .sheet h2, .tile b { font-family: var(--cond); font-style: normal; font-weight: 400; text-transform: uppercase; letter-spacing: .05em; }
+.section-title { font-size: 1.55rem; color: var(--gold); }
+.panel h2 { font-size: 2.1rem; }
+.sheet h2 { font-size: 1.9rem; }
+.tile b { font-size: 2.6rem; letter-spacing: .03em; }
+.bar-title { font-family: var(--cond); font-style: normal; font-weight: 400; text-transform: uppercase; letter-spacing: .05em; font-size: 1.9rem; }
+.badge { font-family: var(--cond); font-weight: 400; font-size: 1.05rem; letter-spacing: .09em; padding: 3px 14px 2px; }
+.whose { font-family: var(--cond); font-size: 1.7rem; letter-spacing: .05em; text-transform: uppercase; color: var(--rose); }
+
+/* Buttons wie in einer App: Pillenform, kondensierte Schrift */
+.btn { border-radius: 99px; font-family: var(--cond); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; font-size: 1.5rem; min-height: 58px; padding-top: 10px; }
+.btn.big { font-size: 1.8rem; min-height: 68px; }
+.btn.small-btn { font-size: 1.25rem; }
+.btn.primary { background: linear-gradient(180deg, #ffe08f, var(--gold-deep)); box-shadow: 0 8px 22px rgba(217, 153, 59, .35), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.btn.truth { background: linear-gradient(135deg, #5b6bff, #8f4bff); color: #fff; border-color: rgba(255, 255, 255, .25); box-shadow: 0 8px 20px rgba(110, 80, 255, .3); }
+.btn.dare { background: linear-gradient(135deg, #ff3d8a, #d11b5f); color: #fff; border-color: rgba(255, 255, 255, .25); box-shadow: 0 8px 20px rgba(230, 40, 110, .32); }
+.btn.secondary, .btn.ghost, .btn.danger { border-width: 2px; }
+.back-btn { border-width: 2px; font-family: var(--cond); font-weight: 400; font-size: 1.25rem; letter-spacing: .05em; text-transform: uppercase; }
+.link { font-size: .95rem; }
+
+/* Kacheln und Panels */
+.panel, .tile, .notice, .sheet, .segmented, .stat, .overview, .mission-card, .near-setup + * { background: var(--tile-bg); border: 2px solid var(--tile-line); }
+.panel, .tile, .notice { border-radius: 22px; box-shadow: 0 10px 26px rgba(0, 0, 0, .3); }
+.sheet { border-radius: 28px 28px 0 0; border-bottom: 0; }
+.segmented { border-radius: 99px; padding: 5px; }
+.segmented button { border-radius: 99px; font-family: var(--cond); font-weight: 400; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; }
+.segmented button.on { background: linear-gradient(180deg, #4a1a31, #33112a); }
+.chip { border-radius: 99px; border-width: 2px; background: var(--tile-bg); }
+.chip.on { background: linear-gradient(135deg, #b0204f, var(--wine)); border-color: var(--rose); }
+.heat-btn { background: var(--tile-bg); border-width: 2px; border-radius: 16px; }
+.heat-name { font-family: var(--cond); font-weight: 400; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; }
+.turn-chip { background: var(--tile-bg); border-width: 2px; }
+.turn-name { font-family: var(--cond); font-weight: 400; font-size: 1.25rem; letter-spacing: .05em; text-transform: uppercase; }
+.deck-layer { background: var(--tile-bg); border-color: var(--tile-line); }
+input[type=text], input:not([type]), select, textarea { background: #170e1d; border: 2px solid var(--tile-line); border-radius: 16px; }
+input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: none; }
+.row { border-bottom-color: rgba(90, 42, 69, .6); }
+
+/* Tab-Leiste dunkler und ruhiger */
+.tabbar { background: rgba(14, 7, 18, .94); border-top: 2px solid #3a1a30; }
+.tab { font-family: var(--cond); font-weight: 400; font-size: .98rem; letter-spacing: .07em; text-transform: uppercase; }
+.tab.on { color: var(--gold); }
+.stop-btn { font-family: var(--cond); font-weight: 400; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Spielkarten: Kopf, Name und Hinweise */
+.dcard-by { font-family: var(--cond); font-size: 1.15rem; letter-spacing: .08em; font-weight: 400; }
+.card-foot { font-size: .88rem; }
+.score b { font-family: var(--cond); font-size: 1.9rem; font-weight: 400; }
+.tile-art { transform: scale(1.12); transform-origin: 50% 100%; }
+.home-tile:hover .tile-art { transform: translateY(-4px) scale(1.18); }
+.home-tile.wide .tile-art { transform: scale(1.05); }
+
+/* Einrichtung */
+.hero { text-align: center; }
+.hero-icon { filter: drop-shadow(0 8px 22px rgba(224, 87, 124, .5)); }
+.flip-inner, .flip-back { min-height: 284px; }
+.rate { border-radius: 99px; border-width: 2px; background: var(--tile-bg); font-family: var(--cond); font-weight: 400; font-size: 1.25rem; letter-spacing: .05em; text-transform: uppercase; min-height: 48px; }
+.dcard { min-height: 236px; padding: 18px 20px 14px; }
+.game .actions .btn:not(.big) { min-height: 52px; font-size: 1.35rem; }
+.game .actions { gap: 8px; padding-top: 14px; }
+.game .link { min-height: 40px; }
+.game .stage { gap: 6px; }
+.game .deck { padding-bottom: 12px; }

@@ -15,9 +15,9 @@ import { Chip, Segmented } from '../components/common.jsx'
 export function BackBar({ onBack, title, icon }) {
   return (
     <div className="backbar">
-      <button className="back-btn" onClick={onBack} aria-label="Zurück zur Spieleauswahl">
+      <button className="back-btn" onClick={onBack} aria-label="Zurück zur Startseite">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        <span>Spiele</span>
+        <span>Start</span>
       </button>
       <h1 className="display bar-title">{icon} {title}</h1>
     </div>
