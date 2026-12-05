@@ -124,6 +124,13 @@ const ART = {
       <g transform="rotate(14 108 80)"><rect x="82" y="42" width="58" height="58" rx="13" fill={`url(#${id})`} {...stroke} />{[[98, 58], [124, 58], [98, 84], [124, 84]].map(([x, y]) => <circle key={x + y} cx={x} cy={y} r="5.5" fill="#fff" />)}</g>
     </>
   ),
+  stell: (id) => (
+    <>
+      <defs><G id={id} /></defs>
+      <g transform="rotate(-10 60 90)"><rect x="20" y="52" width="62" height="62" rx="14" fill={`url(#${id})`} {...stroke} />{[[38, 70], [64, 70], [51, 83], [38, 96], [64, 96]].map(([x, y]) => <circle key={x + y} cx={x} cy={y} r="5.5" fill="#fff" />)}</g>
+      <circle cx="116" cy="82" r="30" fill="#1b0f1f" stroke="#fff" strokeOpacity=".7" strokeWidth="4" /><path d="M116 82V62M116 82l14 8" stroke="#fff" strokeWidth="4" strokeLinecap="round" /><rect x="108" y="44" width="16" height="7" rx="3" fill="#fff" opacity=".8" />
+    </>
+  ),
   wir: (id) => (
     <>
       <defs><G id={id} /></defs>

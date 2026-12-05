@@ -15,7 +15,7 @@ export function dueFavorite(favorites, seen, { now, startedAt = 0, level, age, t
   const max = LEVEL_IDS.indexOf(level)
   const done = new Set(seen || [])
   const due = (favorites || [])
-    .filter((f) => !done.has(f.id) && LEVEL_IDS.indexOf(f.level) <= max && !isLevelLocked(f.level, age) && isAllowed(f.text, tabu))
+    .filter((f) => !['stellung', 'vorspiel'].includes(f.type) && !done.has(f.id) && LEVEL_IDS.indexOf(f.level) <= max && !isLevelLocked(f.level, age) && isAllowed(f.text, tabu))
     .filter((f) => now - Math.max(f.since || 0, startedAt || 0) >= FAV_DUE_MS)
     .sort((a, b) => (a.since || 0) - (b.since || 0))
   const f = due[0]

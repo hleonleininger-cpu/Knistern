@@ -15,6 +15,7 @@ export const TILES = [
   { id: 'wer', title: 'Wer würde eher', a: '#ff8fb3', b: '#a15bff' },
   { id: 'noch', title: 'Ich habe noch nie', a: '#ffd166', b: '#ff6b6b' },
   { id: 'wuerfel', title: 'Date-Würfel', a: '#a56bff', b: '#ff4d6d' },
+  { id: 'stell', title: 'Stellungswürfel', a: '#ff5c8a', b: '#5b1d7a' },
   { id: 'eigene', title: 'Eigene Karten', a: '#b8e08a', b: '#3fa59a', wide: true },
 ]
 

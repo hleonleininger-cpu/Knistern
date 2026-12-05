@@ -6,6 +6,7 @@ import Cards from './Cards.jsx'
 import Slots from './Slots.jsx'
 import Custom from './Custom.jsx'
 import More from './More.jsx'
+import Stellung from './Stellung.jsx'
 import Wunsch from './Wunsch.jsx'
 import GuideFlow from '../components/GuideFlow.jsx'
 import { GUIDES } from '../guides.js'
@@ -54,6 +55,7 @@ export default function Games() {
   }
   if (game === 'dirty' || game === 'chemie' || game === 'poker' || game === 'mix' || game === 'wirspiel' || NEAR_MODES.includes(game)) return <DeckGame mode={game} onBack={back} />
   if (game === 'mission') return <Mission onBack={back} />
+  if (game === 'stell') return <Stellung onBack={back} onCustom={() => open('eigene')} />
   if (game === 'wir') return <Wunsch onBack={back} onPlay={() => { setGame('wirspiel'); setStep('play') }} onCustom={() => open('eigene')} />
   if (SUB[game]) {
     const { title, View } = SUB[game]

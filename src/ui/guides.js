@@ -28,6 +28,11 @@ export const GUIDES = {
     more: 'Die Karten verlangen ein bisschen Mut: ein Geständnis, eine Frage, die man sich nie getraut hat, oder eine kleine Mutprobe. Beide antworten ehrlich oder sagen Pass. Pass ist eine gültige Antwort und kostet nichts. Es gibt keine Punkte und keine Strafen. Nichts muss, alles darf.',
     steps: ['Stellt oben die Stufe ein.', 'Wählt die Kartenzahl, legt Grenzen fest und tippt auf Spiel starten.', 'Die Person, die dran ist, liest die Karte vor.', 'Antwortet ehrlich oder sagt Pass.', 'Weiter mit Nächste Karte. Überspringen geht jederzeit.'],
   },
+  stell: {
+    explain: 'Ihr legt eure eigenen Karten an. Das Spiel würfelt eine davon, optional mit Vorspiel, und eine zufällige Zeit mit Countdown.',
+    more: 'Die App bringt keine Stellungen mit. Ihr schreibt sie selbst unter „Eigene Karten“ mit der Art „Stellung“, gern mit einem Foto, das nur auf diesem Gerät bleibt. Optional legt ihr eigene Vorspiel-Karten an, sonst nimmt das Spiel zärtliche Standardkarten. Dann würfelt ihr: erst das Vorspiel mit eigener Zeit, danach die Stellung. Das Spiel gibt es nur, wenn beide 18 oder älter bestätigt haben. Jeder darf jederzeit Stopp sagen, die Pause-Taste anhalten oder neu würfeln.',
+    steps: ['Legt unter „Eigene Karten“ mindestens eine Karte der Art „Stellung“ an, gern mit Foto.', 'Wählt hier die Zeit und ob zuerst Vorspiel gewürfelt wird.', 'Tippt auf Würfeln. Erst kommt das Vorspiel mit Countdown, dann tippt ihr auf Weiter zur Stellung.', 'Startet die Zeit und macht, worauf ihr beide Lust habt. Pause oder Stopp gehen jederzeit.', 'Danach Neu würfeln, bis alle Karten einmal dran waren.'],
+  },
   wir: {
     explain: 'Ihr bewertet getrennt und heimlich Ideen für mehr Nähe mit Ja, Vielleicht oder Nein. Am Ende seht ihr nur die Ideen, bei denen keiner Nein gesagt hat.',
     more: 'Das Handy geht reihum. Jede Person sieht eine Idee nach der anderen und tippt Ja, Vielleicht oder Nein. Die andere Person schaut dabei weg. Danach zeigt die App nur die Treffer, also Ideen, bei denen beide Ja oder Vielleicht gesagt haben. Wo jemand Nein gesagt hat, bleibt es geheim, auch dass es überhaupt eine Idee war. Die Einzelantworten werden danach gelöscht. So kann niemand etwas aussprechen oder ablehnen müssen. Die Ideen reichen von zart bis sinnlich. Wie weit sie gehen, hängt von der eingestellten Stufe ab.',

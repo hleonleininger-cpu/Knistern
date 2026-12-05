@@ -17,6 +17,8 @@ export const CARD_TYPES = {
   romantic: { label: 'Romantic' },
   bold: { label: 'Bold' },
   wunsch: { label: 'Nur wir (Idee)' },
+  stellung: { label: 'Stellung (Stellungswürfel)' },
+  vorspiel: { label: 'Vorspiel (Stellungswürfel)' },
 }
 
 /**
@@ -120,12 +122,12 @@ export function buildMixPool(sources, level, { custom = [], favorites = [], cate
   }
   for (const src of sources) {
     if (src === 'fav') {
-      favorites.filter((f) => !isLevelLocked(f.level, age)).forEach((f) => add(f, f.type, f.level, 'Favorit'))
+      favorites.filter((f) => !['stellung', 'vorspiel'].includes(f.type) && !isLevelLocked(f.level, age)).forEach((f) => add(f, f.type, f.level, 'Favorit'))
     } else if (src.startsWith('cat:')) {
       const id = src.slice(4)
       const name = categories.find((c) => c.id === id)?.name ?? 'Eigene'
       custom
-        .filter((c) => c.cat === id && LEVEL_IDS.indexOf(c.level) <= maxIdx && !isLevelLocked(c.level, age))
+        .filter((c) => c.cat === id && !['stellung', 'vorspiel'].includes(c.type) && LEVEL_IDS.indexOf(c.level) <= maxIdx && !isLevelLocked(c.level, age))
         .forEach((c) => add(c, c.type, c.level, name))
     } else if (CARD_TYPES[src]) {
       buildPool(src, level, custom, tabu, builtin).forEach((c) => add(c, src, level, CARD_TYPES[src].label))
