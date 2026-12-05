@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { extremOk } from '../src/logic/deck.js'
 import { WISHES, allWishes, wishItems, newWish, setAnswer, computeMatches, backOne, matchPool } from '../src/logic/wunsch.js'
 import { GUIDES } from '../src/ui/guides.js'
 import { TILES } from '../src/ui/tiles.js'
@@ -22,7 +23,7 @@ describe('Nur wir: Ja, Vielleicht, Nein', () => {
   })
   it('hält 18+-Stufen zurück, bis beide bestätigt haben', () => {
     expect(wishItems('extrem', [true, false]).every((w) => !['knistern', 'extrem'].includes(w.level))).toBe(true)
-    expect(wishItems('extrem', ADULT).length).toBe(WISHES.length)
+    expect(wishItems('extrem', ADULT).length).toBe(WISHES.filter((w) => w.level !== 'extrem' || extremOk(w.text)).length)
     expect(wishItems('normal', ADULT).every((w) => w.level === 'normal')).toBe(true)
   })
   it('beachtet Tabus', () => {

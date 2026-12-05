@@ -15,15 +15,17 @@ export function remainingIn(g, pool) {
 }
 
 /** Zieht die nächste, noch nie gespielte Karte. Ist der Stapel leer, endet das Spiel. */
-export function drawNew(g, pool, { firstBy = 0, level, type } = {}, rng = Math.random) {
+export function drawNew(g, pool, { firstBy = 0, level, type, force = null } = {}, rng = Math.random) {
   // Wunsch-Kartenzahl erreicht: übersprungene Karten zählen nicht mit
   if (g.limit && g.history.filter((e) => !e.skipped).length >= g.limit) {
     return { ...g, ended: true, finished: true, stopped: false }
   }
   const used = new Set(g.used)
   const cand = pool.filter((c) => !used.has(c.id))
-  if (cand.length === 0) return { ...g, ended: true, exhausted: true, stopped: false }
-  const c = cand[Math.floor(rng() * cand.length)]
+  // fälliger Favorit (siehe favorites.js) kommt als Nächstes, auch wenn er nicht im Stapel liegt
+  const forced = force && !used.has(force.id) ? force : null
+  if (cand.length === 0 && !forced) return { ...g, ended: true, exhausted: true, stopped: false }
+  const c = forced ?? cand[Math.floor(rng() * cand.length)]
   const last = g.history[g.history.length - 1]
   const entry = {
     id: c.id,
@@ -31,6 +33,7 @@ export function drawNew(g, pool, { firstBy = 0, level, type } = {}, rng = Math.r
     type: c.type ?? type,
     level: c.level ?? level,
     badge: c.badge ?? null,
+    img: c.img ?? null,
     by: last ? nextTurn(last.by) : firstBy,
     skipped: false,
     counted: false,

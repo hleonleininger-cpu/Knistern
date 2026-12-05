@@ -4,6 +4,7 @@ import { loadState, saveState } from './logic/state.js'
 import { buildPool, buildMixPool, buildStackPool, NEAR_TYPES, drawCard, poolKey, remaining } from './logic/deck.js'
 import * as dg from './logic/deckgame.js'
 import * as ms from './logic/missions.js'
+import { dueFavorite } from './logic/favorites.js'
 import * as wu from './logic/wunsch.js'
 import { getLevel } from './logic/levels.js'
 import { setFeedbackSettings, sound, buzz, buzzStop } from './ui/feedback.js'
@@ -47,7 +48,8 @@ export function StoreProvider({ children }) {
         const level = s.level
         const pool = buildPool(type, level, s.custom, s.tabu)
         const key = poolKey(type, level)
-        const r = drawCard(pool, s.session.used[key] || [])
+        const fav = dueFavorite(s.favorites, s.session.favSeen, { now: Date.now(), startedAt: s.session.startedAt, level, age: s.age, tabu: s.tabu })
+        const r = fav ? { card: fav, used: [...(s.session.used[key] || []), fav.id], reshuffled: false } : drawCard(pool, s.session.used[key] || [])
         if (!r.card) {
           showToast('Zu viele Tabus: für diese Stufe ist keine Karte übrig.', 'warn')
           return { empty: true }
@@ -57,7 +59,7 @@ export function StoreProvider({ children }) {
           slot,
           key,
           used: r.used,
-          card: { id: r.card.id, type, level, text: r.card.text, by: s.session.turn },
+          card: { id: r.card.id, type: fav ? fav.type : type, level: fav ? fav.level : level, text: r.card.text, by: s.session.turn },
         })
         sound.flip()
         buzz(12)
@@ -101,7 +103,8 @@ export function StoreProvider({ children }) {
           : mode === 'mix'
             ? buildMixPool(g?.sources ?? ['wahrheit', 'pflicht'], s.level, { custom: s.custom, favorites: s.favorites, categories: s.categories, tabu: s.tabu, age: s.age })
             : buildPool(mode, s.level, s.custom, s.tabu).map((c) => ({ ...c, type: mode, level: s.level }))
-        return { pool, opts: { firstBy: s.session.turn, level: s.level, type: mode }, game: g }
+        const force = ['mission', 'wir'].includes(mode) ? null : dueFavorite(s.favorites, s.session.favSeen, { now: Date.now(), startedAt: s.session.startedAt, level: s.level, age: s.age, tabu: s.tabu })
+        return { pool, opts: { firstBy: s.session.turn, level: s.level, type: mode, force }, game: g }
       },
       gameStart(mode, extra = {}) {
         const { pool, opts } = this.gameSetup(mode)
@@ -206,7 +209,7 @@ export function StoreProvider({ children }) {
         if (g?.phase === 'handover') dispatch({ type: 'GAME_SET', mode: 'wir', game: { ...g, phase: 'rate' } })
       },
       favToggle(card) {
-        dispatch({ type: 'FAV_TOGGLE', fav: { id: card.id, type: card.type, level: card.level, text: card.text } })
+        dispatch({ type: 'FAV_TOGGLE', fav: { id: card.id, type: card.type, level: card.level, text: card.text }, now: Date.now() })
         sound.pop()
         buzz(8)
       },

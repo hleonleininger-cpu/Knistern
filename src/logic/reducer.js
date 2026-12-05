@@ -4,6 +4,12 @@ import { nextTurn, cleanName } from './players.js'
 import { recordPlay, recordSip } from './stats.js'
 import { stopCurrent } from './deckgame.js'
 
+/** Merkt sich, dass ein Favorit an diesem Abend schon dran war. */
+function markSeen(state, session, id) {
+  if (!id || session.favSeen?.includes(id) || !state.favorites.some((f) => f.id === id)) return session
+  return { ...session, favSeen: [...(session.favSeen || []), id] }
+}
+
 /** Reiner Reducer. Zufall passiert vorher (siehe store.jsx), hier nur Zustandsübergänge. */
 export function reducer(state, a) {
   switch (a.type) {
@@ -49,7 +55,7 @@ export function reducer(state, a) {
       return { ...state, custom: [...a.cards, ...state.custom], categories: a.categories ? [...state.categories, ...a.categories] : state.categories }
     case 'FAV_TOGGLE': {
       const has = state.favorites.some((f) => f.id === a.fav.id)
-      return { ...state, favorites: has ? state.favorites.filter((f) => f.id !== a.fav.id) : [a.fav, ...state.favorites] }
+      return { ...state, favorites: has ? state.favorites.filter((f) => f.id !== a.fav.id) : [{ ...a.fav, since: a.now ?? Date.now() }, ...state.favorites] }
     }
     case 'FAV_CLEAR':
       return { ...state, favorites: [] }
@@ -63,8 +69,11 @@ export function reducer(state, a) {
         categories: state.categories.filter((c) => c.id !== a.id),
         custom: state.custom.map((c) => (c.cat === a.id ? { ...c, cat: undefined } : c)),
       }
-    case 'GAME_SET':
-      return { ...state, session: { ...state.session, games: { ...state.session.games, [a.mode]: a.game } } }
+    case 'GAME_SET': {
+      const cur = a.game?.history?.[a.game.index]
+      const session = { ...state.session, games: { ...state.session.games, [a.mode]: a.game } }
+      return { ...state, session: markSeen(state, session, cur?.id) }
+    }
     case 'GAME_RESET': {
       const { [a.mode]: _drop, ...rest } = state.session.games
       return { ...state, session: { ...state.session, games: rest } }
@@ -75,7 +84,7 @@ export function reducer(state, a) {
       const session = { ...state.session, used }
       if (a.slot === 'card') session.card = a.card
       else session[a.slot] = { ...state.session[a.slot], card: a.card }
-      return { ...state, session }
+      return { ...state, session: markSeen(state, session, a.card?.id) }
     }
     case 'DONE': {
       // Karte abgeschlossen: zählen, Zug wechseln.

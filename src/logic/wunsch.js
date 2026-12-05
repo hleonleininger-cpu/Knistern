@@ -1,6 +1,7 @@
 import data from '../data/wunsch.json'
 import { LEVEL_IDS, isLevelLocked } from './levels.js'
 import { isAllowed } from './tabu.js'
+import { extremOk } from './deck.js'
 
 // „Nur wir“: Beide bewerten getrennt Ideen mit Ja, Vielleicht oder Nein.
 // Sichtbar werden am Ende nur Ideen, bei denen beide nicht Nein gesagt haben.
@@ -17,6 +18,7 @@ export function allWishes(custom = []) {
 export function wishItems(level, age, tabu, custom = []) {
   const max = LEVEL_IDS.indexOf(level)
   return allWishes(custom)
+    .filter((w) => w.custom || w.level !== 'extrem' || extremOk(w.text))
     .filter((w) => LEVEL_IDS.indexOf(w.level) <= max && !isLevelLocked(w.level, age) && isAllowed(w.text, tabu))
     .sort((a, b) => LEVEL_IDS.indexOf(a.level) - LEVEL_IDS.indexOf(b.level))
 }

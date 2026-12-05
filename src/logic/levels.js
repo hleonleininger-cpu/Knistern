@@ -4,7 +4,7 @@ export const LEVELS = [
   { id: 'fun', name: 'Fun', hint: 'Quatsch, Lachen, Mut zur Peinlichkeit', flames: 2, color: '#e3c27a', locked: false },
   { id: 'flirty', name: 'Flirty', hint: 'Komplimente, Blicke, Herzklopfen', flames: 3, color: '#f29ab0', locked: false },
   { id: 'knistern', name: 'Knistern', hint: 'Küsse, Massagen, Flüstern', flames: 4, color: '#f0644f', locked: true },
-  { id: 'extrem', name: 'Extrem', hint: 'Glühend, aber immer sinnlich statt explizit', flames: 5, color: '#ffa726', locked: true },
+  { id: 'extrem', name: 'Extrem', hint: 'Küssen, Rummachen, Anfassen, Ausziehen', flames: 5, color: '#ffa726', locked: true },
 ]
 
 export const LEVEL_IDS = LEVELS.map((l) => l.id)

@@ -19,6 +19,15 @@ export const CARD_TYPES = {
   wunsch: { label: 'Nur wir (Idee)' },
 }
 
+/**
+ * Auf „Extrem“ bleiben von den eingebauten Karten nur die über Küssen, Rummachen,
+ * Anfassen und Ausziehen. Eigene Karten werden nie gefiltert.
+ */
+const EXTREM_RE = /küss|knutsch|rummach|anfass|berühr|streichel|ausz|zieh\w*[^.?!]* aus\b|strip|entkleid|nackt|massier|massage|über die haut|lippen/i
+export function extremOk(text) {
+  return EXTREM_RE.test(text)
+}
+
 /** Eingebaute Kartenarten, die im Mix-Spiel als Quelle wählbar sind (Missionen sind geheim und fehlen hier). */
 export const MIX_TYPES = ['wahrheit', 'pflicht', 'dirty', 'chemie', 'poker', 'flirt', 'romantic', 'bold', 'wer', 'noch']
 
@@ -61,10 +70,12 @@ export function poolKey(type, level) {
  */
 export function buildPool(type, level, customCards = [], tabu = null, builtin = BUILTIN) {
   const key = poolKey(type, level)
-  const base = (builtin[key] || []).map((text, i) => ({ id: `${key}#${i}`, text, custom: false }))
+  const base = (builtin[key] || [])
+    .map((text, i) => ({ id: `${key}#${i}`, text, custom: false }))
+    .filter((c) => level !== 'extrem' || extremOk(c.text))
   const own = customCards
     .filter((c) => c.type === type && c.level === level)
-    .map((c) => ({ id: c.id, text: c.text, custom: true }))
+    .map((c) => ({ id: c.id, text: c.text, custom: true, ...(c.img ? { img: c.img } : {}) }))
   return [...base, ...own].filter((c) => isAllowed(c.text, tabu))
 }
 
@@ -105,7 +116,7 @@ export function buildMixPool(sources, level, { custom = [], favorites = [], cate
   const maxIdx = LEVEL_IDS.indexOf(level)
   const out = new Map()
   const add = (c, type, lvl, badge) => {
-    if (!out.has(c.id) && isAllowed(c.text, tabu)) out.set(c.id, { id: c.id, text: c.text, type, level: lvl, badge })
+    if (!out.has(c.id) && isAllowed(c.text, tabu)) out.set(c.id, { id: c.id, text: c.text, type, level: lvl, badge, ...(c.img ? { img: c.img } : {}) })
   }
   for (const src of sources) {
     if (src === 'fav') {

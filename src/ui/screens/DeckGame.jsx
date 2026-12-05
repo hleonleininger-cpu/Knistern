@@ -173,6 +173,7 @@ export default function DeckGame({ mode, onBack }) {
                 <span className="card-head-r"><Flames level={entry.level} size={14} /><FavButton card={entry} /></span>
               </div>
               <p className="dcard-by">{caption(mode, entry, players)}</p>
+              {entry.img && <img className="dcard-img" src={entry.img} alt="Foto zur Karte" />}
               <p className="card-text">{fillName(entry.text, players[otherIndex(entry.by)])}</p>
               <p className="card-foot">{near ? (mode === 'bold' || entry.type === 'bold' ? HINTS.bold : NEAR_HINT) : HINTS[mode]}</p>
             </article>

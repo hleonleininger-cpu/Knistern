@@ -8,6 +8,8 @@ export const STATE_VERSION = 1
 export function freshSession() {
   return {
     turn: 0,
+    startedAt: Date.now(), // Beginn des Abends, für die Favoriten-Regel
+    favSeen: [], // IDs der Favoriten, die an diesem Abend schon dran waren
     used: {},
     card: null, // { id, type, level, text }
     wer: { card: null, score: [0, 0] },
@@ -50,12 +52,15 @@ export function hydrate(raw) {
   s.custom = Array.isArray(raw.custom) ? raw.custom.filter((c) => c && c.id && c.text && c.type && c.level) : []
   s.categories = Array.isArray(raw.categories) ? raw.categories.filter((c) => c && c.id && c.name) : []
   s.favorites = Array.isArray(raw.favorites) ? raw.favorites.filter((f) => f && f.id && f.text && f.level) : []
+  s.favorites = s.favorites.map((f) => (Number.isFinite(f.since) ? f : { ...f, since: Date.now() }))
   s.stats = { ...emptyStats(), ...(raw.stats || {}) }
   s.session = { ...freshSession(), ...(raw.session || {}) }
   s.session.wer = { ...freshSession().wer, ...(raw.session?.wer || {}) }
   s.session.noch = { ...freshSession().noch, ...(raw.session?.noch || {}) }
   s.session.slots = { ...freshSession().slots, ...(raw.session?.slots || {}) }
   s.session.dice = { ...freshSession().dice, ...(raw.session?.dice || {}) }
+  if (!Array.isArray(s.session.favSeen)) s.session.favSeen = []
+  if (!Number.isFinite(s.session.startedAt)) s.session.startedAt = Date.now()
   s.session.games = raw.session?.games && typeof raw.session.games === 'object' ? raw.session.games : {}
   s.players = [0, 1].map((i) => cleanName(raw.players?.[i], ''))
   s.age = [Boolean(raw.age?.[0]), Boolean(raw.age?.[1])]

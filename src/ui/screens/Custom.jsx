@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useStore } from '../../store.jsx'
 import { LEVELS, getLevel } from '../../logic/levels.js'
+import { MAX_PHOTOS, shrinkImage } from '../../logic/image.js'
 import { CARD_TYPES } from '../../logic/deck.js'
 import { exportCards, parseCards, newCardId, newCategoryId, normalizeText } from '../../logic/cardsIO.js'
 import { Section, Segmented } from '../components/common.jsx'
@@ -40,6 +41,8 @@ function Editor({ state, actions }) {
   const [type, setType] = useState('pflicht')
   const [level, setLevel] = useState('fun')
   const [cat, setCat] = useState('')
+  const [img, setImg] = useState('')
+  const fileRef = useRef(null)
   const [editing, setEditing] = useState(null)
   const [filter, setFilter] = useState('alle')
   const [catFilter, setCatFilter] = useState('alle')
@@ -51,16 +54,24 @@ function Editor({ state, actions }) {
 
   const save = () => {
     if (!valid) return
-    const extra = cat ? { cat } : { cat: undefined }
+    const extra = { ...(cat ? { cat } : { cat: undefined }), img: img || undefined }
     if (editing) {
       actions.dispatch({ type: 'CUSTOM_UPDATE', card: { id: editing, type, level, text: clean, ...extra } })
       actions.toast('Karte gespeichert.')
     } else {
-      actions.dispatch({ type: 'CUSTOM_ADD', card: { id: newCardId(), type, level, text: clean, ...(cat ? { cat } : {}) } })
+      actions.dispatch({ type: 'CUSTOM_ADD', card: { id: newCardId(), type, level, text: clean, ...(cat ? { cat } : {}), ...(img ? { img } : {}) } })
       actions.toast('Karte hinzugefügt. Sie kommt ab sofort im Stapel vor.')
     }
     setText('')
+    setImg('')
     setEditing(null)
+  }
+  const pickPhoto = async (e) => {
+    const f = e.target.files?.[0]
+    e.target.value = ''
+    if (!f) return
+    if (!img && state.custom.filter((c) => c.img).length >= MAX_PHOTOS) return actions.toast(`Maximal ${MAX_PHOTOS} Fotos. Entfernt erst bei einer anderen Karte eins.`, 'warn')
+    try { setImg(await shrinkImage(f)) } catch (err) { actions.toast(err.message, 'warn') }
   }
   const edit = (c) => {
     setEditing(c.id)
@@ -68,6 +79,7 @@ function Editor({ state, actions }) {
     setType(c.type)
     setLevel(c.level)
     setCat(c.cat ?? '')
+    setImg(c.img ?? '')
     area.current?.focus()
     area.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
   }
@@ -105,6 +117,18 @@ function Editor({ state, actions }) {
             {state.categories.map((c) => (<option key={c.id} value={c.id}>{c.name}</option>))}
           </select>
         </label>
+        <div className="field">
+          <span>Foto (optional)</span>
+          {img && (
+            <div className="photo-pick">
+              <img src={img} alt="Gewähltes Foto" />
+              <button className="btn ghost" onClick={() => setImg('')}>Foto entfernen</button>
+            </div>
+          )}
+          <input ref={fileRef} type="file" accept="image/*" hidden onChange={pickPhoto} />
+          <button className="btn secondary" onClick={() => fileRef.current?.click()}>{img ? 'Anderes Foto wählen' : 'Foto hinzufügen'}</button>
+          <p className="muted small">Das Foto wird verkleinert und bleibt nur auf diesem Gerät. Es erscheint auf der Karte im Spiel und ist nicht im Export enthalten.</p>
+        </div>
         {state.categories.length === 0 && <p className="muted small">Kategorien legt ihr im nächsten Reiter an. Damit könnt ihr im Spiel „Mix“ gezielt mischen.</p>}
         <div className="btn-row">
           <button className="btn primary" disabled={!valid} onClick={save}>{editing ? 'Speichern' : 'Hinzufügen'}</button>
@@ -129,6 +153,7 @@ function Editor({ state, actions }) {
         <ul className="card-list">
           {list.map((c) => (
             <li key={c.id} className="card-item" style={{ '--c': getLevel(c.level).color }}>
+              {c.img && <img className="card-thumb" src={c.img} alt="" />}
               <p>{c.text}</p>
               <div className="card-item-meta">
                 <span className="tag">{CARD_TYPES[c.type]?.label}</span>

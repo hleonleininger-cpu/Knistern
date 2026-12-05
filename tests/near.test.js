@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { BUILTIN, CARD_TYPES, NEAR_TYPES, buildStackPool, buildMixPool, MIX_TYPES } from '../src/logic/deck.js'
+import { BUILTIN, CARD_TYPES, NEAR_TYPES, buildStackPool, buildMixPool, MIX_TYPES, extremOk } from '../src/logic/deck.js'
 import { LEVELS, LEVEL_IDS } from '../src/logic/levels.js'
 import * as dg from '../src/logic/deckgame.js'
 import { isAllowed } from '../src/logic/tabu.js'
@@ -50,7 +50,7 @@ describe('Nähe-Kategorien: Stapel', () => {
     const n = (lv, age = ADULT) => buildStackPool(['flirt'], lv, { age }).length
     expect(n('normal')).toBe(10)
     expect(n('flirty')).toBe(30)
-    expect(n('extrem')).toBe(50)
+    expect(n('extrem')).toBe(40 + BUILTIN['flirt-extrem'].filter(extremOk).length) // auf Extrem bleiben nur Karten über Küssen, Rummachen, Anfassen, Ausziehen
     expect(n('extrem', [true, false])).toBe(30)
   })
   it('gibt jeder Karte ihre eigene Stufe und Art', () => {
