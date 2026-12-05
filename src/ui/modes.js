@@ -3,6 +3,13 @@ const FREI = ['Alles ist freiwillig, Überspringen und Stopp gehen jederzeit', '
 export const NEAR_MODES = ['flirt', 'romantic', 'bold', 'runde']
 
 export const MODES = {
+  wirspiel: {
+    title: 'Eure Treffer',
+    icon: '💞',
+    short: 'Ideen, bei denen ihr beide Ja gesagt habt',
+    intro: 'Das Spiel mit den Ideen, die ihr beide mögt oder euch vorstellen könnt. Jede Karte ist ein Angebot, ihr entscheidet im Moment.',
+    rules: FREI,
+  },
   flirt: {
     title: 'Flirty',
     icon: '💋',

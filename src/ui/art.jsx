@@ -124,6 +124,14 @@ const ART = {
       <g transform="rotate(14 108 80)"><rect x="82" y="42" width="58" height="58" rx="13" fill={`url(#${id})`} {...stroke} />{[[98, 58], [124, 58], [98, 84], [124, 84]].map(([x, y]) => <circle key={x + y} cx={x} cy={y} r="5.5" fill="#fff" />)}</g>
     </>
   ),
+  wir: (id) => (
+    <>
+      <defs><G id={id} /></defs>
+      <g transform="translate(58 78) scale(.95)"><path d={heart} fill={`url(#${id})`} {...stroke} /></g>
+      <g transform="translate(104 70) scale(.7)"><path d={heart} fill="#fff" opacity=".9" /></g>
+      <rect x="64" y="86" width="32" height="26" rx="6" fill="#1b0f1f" stroke="#fff" strokeOpacity=".6" strokeWidth="2" /><path d="M70 86v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="3" /><circle cx="80" cy="99" r="3.5" fill="#fff" />
+    </>
+  ),
   eigene: (id) => (
     <>
       <defs><G id={id} /></defs>

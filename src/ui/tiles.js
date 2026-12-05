@@ -6,6 +6,7 @@ export const TILES = [
   { id: 'romantic', title: 'Romantic', a: '#f0c26a', b: '#b8446a' },
   { id: 'bold', title: 'Bold', a: '#a58cf0', b: '#4b2a99' },
   { id: 'runde', title: 'Nähe-Runde', a: '#ff4d6d', b: '#8e1c40' },
+  { id: 'wir', title: 'Nur wir', a: '#ff6f91', b: '#7a1fa2', wide: true },
   { id: 'dirty', title: 'Dirty Mind', a: '#ff5c8a', b: '#8a2fb5' },
   { id: 'mission', title: 'Secret Mission', a: '#5ec8c0', b: '#2a5ea8' },
   { id: 'chemie', title: 'Chemistry Test', a: '#5b8cff', b: '#a14bff' },

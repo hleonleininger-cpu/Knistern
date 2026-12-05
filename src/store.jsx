@@ -4,6 +4,7 @@ import { loadState, saveState } from './logic/state.js'
 import { buildPool, buildMixPool, buildStackPool, NEAR_TYPES, drawCard, poolKey, remaining } from './logic/deck.js'
 import * as dg from './logic/deckgame.js'
 import * as ms from './logic/missions.js'
+import * as wu from './logic/wunsch.js'
 import { getLevel } from './logic/levels.js'
 import { setFeedbackSettings, sound, buzz, buzzStop } from './ui/feedback.js'
 
@@ -91,6 +92,9 @@ export function StoreProvider({ children }) {
       gameSetup(mode) {
         const s = get()
         const g = s.session.games[mode]
+        if (mode === 'wirspiel') {
+          return { pool: wu.matchPool(s.session.games.wir?.matches, s.tabu, wu.allWishes(s.custom)), opts: { firstBy: s.session.turn, level: s.level, type: 'wunsch' }, game: g }
+        }
         const near = mode === 'runde' ? (g?.cats?.length ? g.cats : NEAR_TYPES) : NEAR_TYPES.includes(mode) ? [mode] : null
         const pool = near
           ? buildStackPool(near, s.level, { custom: s.custom, tabu: s.tabu, age: s.age })
@@ -178,6 +182,28 @@ export function StoreProvider({ children }) {
           sound.win()
           buzz([20, 40, 60])
         }
+      },
+      wirStart() {
+        const s = get()
+        const items = wu.wishItems(s.level, s.age, s.tabu, s.custom)
+        if (items.length < 3) { showToast('Zu wenige Ideen in dieser Stufe oder Auswahl.', 'warn'); return }
+        dispatch({ type: 'GAME_SET', mode: 'wir', game: wu.newWish(items) })
+        dispatch({ type: 'GAME_RESET', mode: 'wirspiel' })
+        sound.flip(); buzz(10)
+      },
+      wirAnswer(value) {
+        const g = get().session.games.wir
+        if (!g || g.phase !== 'rate') return
+        dispatch({ type: 'GAME_SET', mode: 'wir', game: wu.setAnswer(g, value) })
+        sound.pop(); buzz(8)
+      },
+      wirBack() {
+        const g = get().session.games.wir
+        if (g) dispatch({ type: 'GAME_SET', mode: 'wir', game: wu.backOne(g) })
+      },
+      wirContinue() {
+        const g = get().session.games.wir
+        if (g?.phase === 'handover') dispatch({ type: 'GAME_SET', mode: 'wir', game: { ...g, phase: 'rate' } })
       },
       favToggle(card) {
         dispatch({ type: 'FAV_TOGGLE', fav: { id: card.id, type: card.type, level: card.level, text: card.text } })

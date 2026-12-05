@@ -300,7 +300,7 @@ function IO({ state, actions }) {
           {typeof navigator !== 'undefined' && navigator.share && <button className="btn secondary" onClick={share}>Teilen</button>}
         </div>
       </Section>
-      <Section title="Importieren" hint="Fügt Karten im gleichen Format hinzu, ältere Exporte (art|stufe|text) gehen auch. Arten: wahrheit, pflicht, dirty, chemie, poker, mission, flirt, romantic, bold, wer, noch. Stufen: normal, fun, flirty, knistern, extrem.">
+      <Section title="Importieren" hint="Fügt Karten im gleichen Format hinzu, ältere Exporte (art|stufe|text) gehen auch. Arten: wahrheit, pflicht, dirty, chemie, poker, mission, flirt, romantic, bold, wunsch, wer, noch. Stufen: normal, fun, flirty, knistern, extrem.">
         <textarea rows={6} value={imp} onChange={(e) => setImp(e.target.value)} placeholder={'KNISTERABEND-KARTEN v2\npflicht|fun||Sing {x} ein Lied vor.'} aria-label="Karten einfügen" />
         <button className="btn primary block" disabled={!imp.trim()} onClick={run}>Importieren</button>
       </Section>

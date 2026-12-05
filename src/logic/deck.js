@@ -16,6 +16,7 @@ export const CARD_TYPES = {
   flirt: { label: 'Flirty' },
   romantic: { label: 'Romantic' },
   bold: { label: 'Bold' },
+  wunsch: { label: 'Nur wir (Idee)' },
 }
 
 /** Eingebaute Kartenarten, die im Mix-Spiel als Quelle wählbar sind (Missionen sind geheim und fehlen hier). */

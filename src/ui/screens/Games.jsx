@@ -6,6 +6,7 @@ import Cards from './Cards.jsx'
 import Slots from './Slots.jsx'
 import Custom from './Custom.jsx'
 import More from './More.jsx'
+import Wunsch from './Wunsch.jsx'
 import GuideFlow from '../components/GuideFlow.jsx'
 import { GUIDES } from '../guides.js'
 import { TILES } from '../tiles.js'
@@ -40,7 +41,7 @@ export default function Games() {
 
   const running = (id) => {
     const g = state.session.games[id]
-    return Boolean(g && g.started && !g.ended)
+    return Boolean(g && g.started && !g.ended && !(id === 'wir' && g.phase === 'result' && !g.matches?.length))
   }
   // Erst Erklärung, dann Anleitung, dann das Spiel. Läuft ein Spiel schon, geht es direkt dorthin zurück.
   const open = (id) => {
@@ -51,8 +52,9 @@ export default function Games() {
   if (game && step !== 'play' && GUIDES[game]) {
     return <GuideFlow tile={TILES.find((t) => t.id === game)} step={step} onStep={setStep} onBack={back} onPlay={() => setStep('play')} />
   }
-  if (game === 'dirty' || game === 'chemie' || game === 'poker' || game === 'mix' || NEAR_MODES.includes(game)) return <DeckGame mode={game} onBack={back} />
+  if (game === 'dirty' || game === 'chemie' || game === 'poker' || game === 'mix' || game === 'wirspiel' || NEAR_MODES.includes(game)) return <DeckGame mode={game} onBack={back} />
   if (game === 'mission') return <Mission onBack={back} />
+  if (game === 'wir') return <Wunsch onBack={back} onPlay={() => { setGame('wirspiel'); setStep('play') }} onCustom={() => open('eigene')} />
   if (SUB[game]) {
     const { title, View } = SUB[game]
     return (

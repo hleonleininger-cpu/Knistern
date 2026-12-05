@@ -28,6 +28,11 @@ export const GUIDES = {
     more: 'Die Karten verlangen ein bisschen Mut: ein Geständnis, eine Frage, die man sich nie getraut hat, oder eine kleine Mutprobe. Beide antworten ehrlich oder sagen Pass. Pass ist eine gültige Antwort und kostet nichts. Es gibt keine Punkte und keine Strafen. Nichts muss, alles darf.',
     steps: ['Stellt oben die Stufe ein.', 'Wählt die Kartenzahl, legt Grenzen fest und tippt auf Spiel starten.', 'Die Person, die dran ist, liest die Karte vor.', 'Antwortet ehrlich oder sagt Pass.', 'Weiter mit Nächste Karte. Überspringen geht jederzeit.'],
   },
+  wir: {
+    explain: 'Ihr bewertet getrennt und heimlich Ideen für mehr Nähe mit Ja, Vielleicht oder Nein. Am Ende seht ihr nur die Ideen, bei denen keiner Nein gesagt hat.',
+    more: 'Das Handy geht reihum. Jede Person sieht eine Idee nach der anderen und tippt Ja, Vielleicht oder Nein. Die andere Person schaut dabei weg. Danach zeigt die App nur die Treffer, also Ideen, bei denen beide Ja oder Vielleicht gesagt haben. Wo jemand Nein gesagt hat, bleibt es geheim, auch dass es überhaupt eine Idee war. Die Einzelantworten werden danach gelöscht. So kann niemand etwas aussprechen oder ablehnen müssen. Die Ideen reichen von zart bis sinnlich. Wie weit sie gehen, hängt von der eingestellten Stufe ab.',
+    steps: ['Stellt oben die Stufe ein. Knistern und Extrem gibt es nur, wenn beide 18 oder älter bestätigt haben.', 'Tippt auf Starten. Die erste Person nimmt das Handy, die andere schaut weg.', 'Tippt bei jeder Idee auf Ja, Vielleicht oder Nein. Mit Zurück ändert ihr eine Antwort.', 'Das Handy geht an die zweite Person, die dasselbe tut.', 'Ihr seht die Treffer und könnt mit ihnen spielen. Alles andere bleibt geheim.'],
+  },
   runde: {
     explain: 'Eure eigene Runde aus Flirty, Romantic und Bold. Ihr schaltet Kategorien an und aus und bestimmt, wie viele Karten gespielt werden.',
     more: 'Vor dem Start wählt ihr, welche der drei Kategorien dabei sein sollen (mindestens eine), wie viele Karten die Runde haben soll und was nicht vorkommen darf. Die Karten kommen gemischt aus allen aktiven Kategorien. Übersprungene Karten zählen nicht mit. Ist die Kartenzahl erreicht, ist die Runde geschafft.',

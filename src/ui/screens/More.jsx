@@ -155,7 +155,7 @@ function Tabu() {
   )
 }
 
-const GAME_LABELS = { karten: 'Wahrheit oder Pflicht', slots: 'Knister-Slots', dirty: 'Dirty Mind', mission: 'Secret Mission', chemie: 'Chemistry Test', poker: 'Poker Face', mix: 'Mix', flirt: 'Flirty', romantic: 'Romantic', bold: 'Bold', runde: 'Nähe-Runde', wer: 'Wer würde eher', noch: 'Ich habe noch nie', wuerfel: 'Date-Würfel' }
+const GAME_LABELS = { karten: 'Wahrheit oder Pflicht', slots: 'Knister-Slots', dirty: 'Dirty Mind', mission: 'Secret Mission', chemie: 'Chemistry Test', poker: 'Poker Face', mix: 'Mix', flirt: 'Flirty', romantic: 'Romantic', bold: 'Bold', runde: 'Nähe-Runde', wir: 'Nur wir', wirspiel: 'Nur wir: Treffer', wer: 'Wer würde eher', noch: 'Ich habe noch nie', wuerfel: 'Date-Würfel' }
 
 function Stats() {
   const { state, actions } = useStore()

@@ -69,7 +69,7 @@ export function jumpTo(g, i) {
 
 /** Stopp-Knopf: die aktuelle Karte ist sofort beendet und gilt als übersprungen. */
 export function stopCurrent(g) {
-  if (!g || !g.started || g.ended || g.index < 0) return g
+  if (!g || !g.started || g.ended || !Array.isArray(g.history) || !(g.index >= 0)) return g
   return { ...patchCurrent(g, { skipped: true, award: null, result: null }), stopped: true }
 }
 

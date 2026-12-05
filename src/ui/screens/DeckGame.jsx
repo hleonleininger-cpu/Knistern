@@ -43,6 +43,7 @@ const HINTS = {
   chemie: 'Erst beide für sich, dann vergleichen.',
   poker: 'Fragende Person liest vor und bleibt trocken.',
   mix: 'Freiwillig. Überspringen ist jederzeit okay.',
+  wirspiel: 'Beide haben Ja oder Vielleicht gesagt. Trotzdem gilt: Heute nur, was sich gut anfühlt.',
   flirt: 'Nur, wenn ihr beide wollt. Nein sagen ist okay.',
   romantic: 'Nur, wenn ihr beide wollt. Nein sagen ist okay.',
   bold: 'Nur, wenn ihr beide wollt. „Pass“ ist eine gültige Antwort.',
