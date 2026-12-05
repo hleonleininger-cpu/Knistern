@@ -23,10 +23,11 @@ export default function Stellung({ onBack, onCustom }) {
   const [left, setLeft] = useState(0)
   const [running, setRunning] = useState(false)
   const [done, setDone] = useState(false)
+  const [showHelp, setShowHelp] = useState(false)
   const timers = useRef([])
 
   const clear = () => { timers.current.forEach(clearInterval); timers.current.forEach(clearTimeout); timers.current = [] }
-  useEffect(() => { clear(); setRolling(false); setRunning(false); setRound(null); setDone(false) }, [stopTick])
+  useEffect(() => { clear(); setRolling(false); setRunning(false); setRound(null); setDone(false); setShowHelp(false) }, [stopTick])
   useEffect(() => clear, [])
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export default function Stellung({ onBack, onCustom }) {
 
   const startTimer = (sec) => { setLeft(sec); setDone(false); setRunning(false) }
   const roll = () => {
-    clear(); setRolling(true); setRound(null); setDone(false); setRunning(false)
+    clear(); setRolling(true); setRound(null); setShowHelp(false); setDone(false); setRunning(false)
     timers.current.push(setTimeout(() => {
       const p = pickCard(positions, used.pos)
       const f = withFore ? pickCard(fore, used.fore) : { card: null, used: used.fore }
@@ -71,7 +72,7 @@ export default function Stellung({ onBack, onCustom }) {
       setRolling(false); sound.flip(); buzz(12)
     }, 1100))
   }
-  const toPos = () => { setRound((r) => ({ ...r, part: 'pos' })); startTimer(round.secP) }
+  const toPos = () => { setShowHelp(false); setRound((r) => ({ ...r, part: 'pos' })); startTimer(round.secP) }
   const card = round ? (round.part === 'fore' ? round.fore : round.pos) : null
   const total = round ? (round.part === 'fore' ? round.secF : round.secP) : 0
 
@@ -93,11 +94,13 @@ export default function Stellung({ onBack, onCustom }) {
           <p className="dcard-by">{players[0]} und {players[1]}</p>
           {card.img && <img className="dcard-img" src={card.img} alt="Foto zur Karte" />}
           <p className="card-text">{card.text}</p>
+          {showHelp && <div className="help-box" role="note"><strong>Erklärung</strong><p>{card.help || 'Zu dieser Karte gibt es noch keine Erklärung. Ihr könnt sie unter „Eigene Karten“ ergänzen.'}</p></div>}
           <div className="timer-big" role="timer" aria-live="off">{done ? 'Zeit um' : formatTime(left)}</div>
           <progress className="timer-bar" max={total} value={Math.max(0, total - left)} />
         </article>
       )}
       <div className="actions">
+        {round && <button className="btn ghost block" aria-expanded={showHelp} onClick={() => setShowHelp((h) => !h)}>{showHelp ? 'Erklärung ausblenden' : 'Erklärung'}</button>}
         {round && !done && <button className="btn secondary block" onClick={() => setRunning((r) => !r)}>{running ? 'Pause' : left < total ? 'Weiter' : 'Zeit starten'}</button>}
         {round && round.part === 'fore' && <button className="btn primary block big" onClick={toPos}>Weiter zur Stellung</button>}
         {round && round.part === 'pos' && <button className="btn primary block big" onClick={roll}>Neu würfeln</button>}

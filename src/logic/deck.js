@@ -77,7 +77,7 @@ export function buildPool(type, level, customCards = [], tabu = null, builtin = 
     .filter((c) => level !== 'extrem' || extremOk(c.text))
   const own = customCards
     .filter((c) => c.type === type && c.level === level)
-    .map((c) => ({ id: c.id, text: c.text, custom: true, ...(c.img ? { img: c.img } : {}) }))
+    .map((c) => ({ id: c.id, text: c.text, custom: true, ...(c.img ? { img: c.img } : {}), ...(c.help ? { help: c.help } : {}) }))
   return [...base, ...own].filter((c) => isAllowed(c.text, tabu))
 }
 

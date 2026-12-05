@@ -9,6 +9,7 @@ import Flames from '../components/Flames.jsx'
 import FavButton from '../components/FavButton.jsx'
 import { IconPen, IconTrash } from '../icons.jsx'
 
+const HELP_TYPES = ['stellung', 'vorspiel']
 const TYPES = Object.entries(CARD_TYPES).map(([id, t]) => ({ id, label: t.label }))
 
 export default function Custom() {
@@ -42,6 +43,7 @@ function Editor({ state, actions }) {
   const [level, setLevel] = useState('fun')
   const [cat, setCat] = useState('')
   const [img, setImg] = useState('')
+  const [help, setHelp] = useState('')
   const fileRef = useRef(null)
   const [editing, setEditing] = useState(null)
   const [filter, setFilter] = useState('alle')
@@ -50,20 +52,22 @@ function Editor({ state, actions }) {
   const area = useRef(null)
 
   const clean = normalizeText(text)
+  const helpClean = HELP_TYPES.includes(type) ? normalizeText(help).slice(0, 600) : ''
   const valid = clean.length >= 3 && clean.length <= 400
 
   const save = () => {
     if (!valid) return
-    const extra = { ...(cat ? { cat } : { cat: undefined }), img: img || undefined }
+    const extra = { ...(cat ? { cat } : { cat: undefined }), img: img || undefined, help: helpClean || undefined }
     if (editing) {
       actions.dispatch({ type: 'CUSTOM_UPDATE', card: { id: editing, type, level, text: clean, ...extra } })
       actions.toast('Karte gespeichert.')
     } else {
-      actions.dispatch({ type: 'CUSTOM_ADD', card: { id: newCardId(), type, level, text: clean, ...(cat ? { cat } : {}), ...(img ? { img } : {}) } })
+      actions.dispatch({ type: 'CUSTOM_ADD', card: { id: newCardId(), type, level, text: clean, ...(cat ? { cat } : {}), ...(img ? { img } : {}), ...(helpClean ? { help: helpClean } : {}) } })
       actions.toast('Karte hinzugefügt. Sie kommt ab sofort im Stapel vor.')
     }
     setText('')
     setImg('')
+    setHelp('')
     setEditing(null)
   }
   const pickPhoto = async (e) => {
@@ -80,6 +84,7 @@ function Editor({ state, actions }) {
     setLevel(c.level)
     setCat(c.cat ?? '')
     setImg(c.img ?? '')
+    setHelp(c.help ?? '')
     area.current?.focus()
     area.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
   }
@@ -117,6 +122,13 @@ function Editor({ state, actions }) {
             {state.categories.map((c) => (<option key={c.id} value={c.id}>{c.name}</option>))}
           </select>
         </label>
+        {HELP_TYPES.includes(type) && (
+          <label className="field">
+            <span>Erklärung (optional)</span>
+            <textarea rows={3} value={help} onChange={(e) => setHelp(e.target.value)} maxLength={600} placeholder="Falls man es nicht gleich versteht: wie es genau geht, worauf man achten soll." />
+            <span className="muted small">Im Spiel gibt es dazu einen Knopf „Erklärung“.</span>
+          </label>
+        )}
         <div className="field">
           <span>Foto (optional)</span>
           {img && (
@@ -132,7 +144,7 @@ function Editor({ state, actions }) {
         {state.categories.length === 0 && <p className="muted small">Kategorien legt ihr im nächsten Reiter an. Damit könnt ihr im Spiel „Mix“ gezielt mischen.</p>}
         <div className="btn-row">
           <button className="btn primary" disabled={!valid} onClick={save}>{editing ? 'Speichern' : 'Hinzufügen'}</button>
-          {editing && <button className="btn ghost" onClick={() => { setEditing(null); setText(''); setCat('') }}>Abbrechen</button>}
+          {editing && <button className="btn ghost" onClick={() => { setEditing(null); setText(''); setCat(''); setHelp(''); setImg('') }}>Abbrechen</button>}
         </div>
       </Section>
 
